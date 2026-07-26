@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05060A">
+<title>Rota · TUS 23 Ağustos</title>
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{
+  --void:#04050A;
+  --cam:rgba(255,255,255,.045); --cam2:rgba(255,255,255,.075); --camK:rgba(255,255,255,.085);
+  --ink:#EDEFF2; --ink2:#A6ADB8; --ink3:#6E7684; --ink4:#4A515D;
+  --doom:#6FA35A; --doomL:#93C47B;
+  --bilgi:#7BA7D9; --bilgiD:#3A5878;
+  --steel:#CBD2D9;
+  --up:#6FA35A; --down:#B5544C; --even:#8A9099;
+  --pembe:#D98BA0; --turuncu:#D2955F; --sari:#C9B96C; --mavi:#7C9CBE;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#04050A;color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color:var(--ink);
+  background:radial-gradient(155% 105% at 50% -14%,#0B1020 0%,#06080F 42%,#04050A 100%);
+  font:400 15px/1.5 ui-sans-serif,-apple-system,"SF Pro Text",system-ui,sans-serif;
+  letter-spacing:-.006em;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.m{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.cap{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);font-weight:500}
+#gok{position:fixed;inset:0;z-index:0;pointer-events:none}
+#toz{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+/* cam yüzey */
+.cam{background:var(--cam);border:.5px solid var(--camK);border-radius:16px;
+  backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%)}
+
+header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:16px 26px 12px;position:relative;z-index:5;background:none;border:0}
+.sayac{display:flex;align-items:baseline;gap:10px}
+.sayac .n{font-size:33px;line-height:1;font-weight:200;letter-spacing:-.035em}
+.sayac .l{font-size:11px;line-height:1.3;color:var(--ink3)}
+.sayac .l b{display:block;color:var(--ink2);font-weight:500}
+.okumalar{display:flex;gap:26px}
+.ok{text-align:right}
+.ok .v{font-size:23px;line-height:1;font-weight:300;letter-spacing:-.025em;margin:4px 0 3px}
+.ok.hyl .v{color:var(--doomL)}
+.ok .s{font-size:10.5px;color:var(--ink3)}
+.ok .s em{font-style:normal;color:var(--doomL)}
+
+main{flex:1 1 auto;position:relative;overflow:hidden;z-index:5}
+.vw{position:absolute;inset:0;opacity:0;pointer-events:none}
+.vw.on{opacity:1;pointer-events:auto}
+
+/* ── ROTA ── */
+#rota{display:grid;grid-template-columns:minmax(310px,38%) 1fr;height:100%}
+#cark{position:relative;overflow:hidden}
+#ray{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sahne{position:absolute;left:0;right:0;top:50%;z-index:1}
+.sr-item{position:absolute;left:14px;right:14px;top:0;transform-origin:50% 50%;
+  transition:transform .52s cubic-bezier(.24,.74,.22,1),opacity .40s ease}
+.serit{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:11px;
+  background:rgba(255,255,255,.034);border:.5px solid rgba(255,255,255,.065);
+  backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 50%,rgba(0,0,0,.30) 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 50%,rgba(0,0,0,.30) 86%,rgba(0,0,0,0) 100%);
+  transition:background .28s}
+.sr-item:not(.act) .serit:hover{background:var(--cam2)}
+.serit .pt{width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+.serit .sa{font-size:12.5px;color:var(--ink2);min-width:42px;font-weight:500}
+.serit .br{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.serit .ko{font-size:12.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.sr-item.done .serit .ko,.sr-item.done .serit .br{text-decoration:line-through;text-decoration-color:var(--ink4);opacity:.6}
+.serit .tik{color:var(--doomL);font-size:12px}
+
+.kart{border-radius:18px;background:var(--cam2);border:.5px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
+  box-shadow:0 24px 60px -26px #000;padding:15px 18px 13px}
+.kUst{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kSaat{font-size:24px;line-height:1;font-weight:600;letter-spacing:-.035em}
+.kBlok{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);
+  border:.5px solid var(--camK);border-radius:6px;padding:4px 8px;transition:color .3s,border-color .3s}
+.kBlok.simdi{color:var(--doomL);border-color:rgba(147,196,123,.5);background:rgba(111,163,90,.10);font-weight:600}
+.kBrans{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding-top:12px;
+  border-top:.5px solid rgba(255,255,255,.07)}
+.kBrans .pt{width:6px;height:6px;border-radius:50%}
+.kBrans span{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.kKonu{font-size:19px;line-height:1.25;font-weight:400;letter-spacing:-.02em;margin-bottom:8px}
+.kKaynak{font-size:12.5px;color:var(--doomL)}
+.kBtn{display:flex;gap:8px;margin-top:15px}
+.bt{padding:8px 14px;border-radius:10px;font-size:12.5px;border:.5px solid var(--camK);
+  background:var(--cam);color:var(--ink2);backdrop-filter:blur(10px);
+  transition:background .18s,color .18s}
+.bt:hover{background:var(--cam2);color:var(--ink)}
+.bt.pri{background:rgba(235,240,245,.92);border-color:transparent;color:#0A0C10;font-weight:600}
+.bt.gh{margin-left:auto;color:var(--ink4)}
+
+#uzay{position:relative;overflow:hidden}
+#brifing{position:absolute;inset:0;padding:32px 46px;overflow-y:auto;
+  display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .26s ease}
+#brifing.gor{opacity:1}
+.bfEtiket{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  border:.5px solid var(--camK);border-radius:20px;padding:5px 12px;margin-bottom:18px;background:var(--cam)}
+.bfEtiket i{width:6px;height:6px;border-radius:50%}
+.bfEtiket span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+#bfBas{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--doomL);margin-bottom:11px;font-weight:600}
+#bfMetin{font-size:17px;line-height:1.62;color:var(--ink);max-width:56ch;font-weight:300}
+.bfKunye{display:flex;gap:34px;margin-top:24px;padding-top:18px;
+  border-top:.5px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.bfKunye>div{display:flex;flex-direction:column;gap:5px}
+.bfKunye .d{font-size:17px;color:var(--ink)}
+.bfKunye .d.g{color:var(--doomL)}
+.bfBag{margin-top:16px;padding:13px 15px;border-radius:13px;background:var(--cam);border:.5px solid var(--camK)}
+.bfBag .h{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);margin-bottom:6px}
+.bfBag p{margin:0 0 5px;font-size:13px;line-height:1.5;color:var(--ink2);font-weight:300}
+.bfBag p b{color:var(--doomL);font-weight:400}
+.bfBag p:last-child{margin-bottom:0}
+
+.kd{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 26px 96px}
+h2.bb{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);margin:0 0 13px;font-weight:600}
+h2.bb+.alt{margin:-9px 0 16px;font-size:13px;color:var(--ink3);font-weight:300;max-width:78ch;line-height:1.55}
+
+#rotaHarita{width:100%;height:auto;display:block;margin-bottom:14px}
+.ist{display:flex;gap:38px;margin-bottom:30px;flex-wrap:wrap}
+.ist>div{display:flex;flex-direction:column;gap:5px}
+.ist .d{font-size:21px;font-weight:200;letter-spacing:-.02em}
+.ist .d small{font-size:12px;color:var(--ink4);font-weight:400}
+
+#takvimSar{position:relative;padding-top:14px}
+#kordon{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+#kordon path.hal{pointer-events:stroke;cursor:pointer}
+.ay{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;position:relative;z-index:1}
+.ayb{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);text-align:center;padding-bottom:4px}
+.gn{border-radius:13px;background:var(--cam);border:.5px solid var(--camK);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:8px 10px 10px;min-height:130px;position:relative}
+.gn.bos{border-color:transparent;background:none;backdrop-filter:none}
+.gn.now{border-color:rgba(147,196,123,.55);background:rgba(111,163,90,.09)}
+.gn.past{opacity:.44}
+.gn.tat{background:rgba(139,123,181,.07);border-color:rgba(139,123,181,.22)}
+.gn.snv{background:rgba(111,163,90,.11);border-color:rgba(111,163,90,.42)}
+.gn .n{font-size:12.5px;color:var(--ink3);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.gn.now .n{color:var(--doomL)}
+.gn .n em{font-style:normal;font-size:8.5px;letter-spacing:.11em;color:var(--doomL)}
+.gn .iw{font-size:9.5px;line-height:1.3;margin-bottom:5px;display:flex;gap:5px}
+.gn .iw i{width:4px;height:4px;border-radius:50%;margin-top:4px;flex:0 0 auto}
+.gn .iw u{text-decoration:none;color:var(--ink2);display:block}
+.gn .iw s{text-decoration:none;color:var(--ink4);display:block;font-size:9px}
+.gn .iw.bagli u{color:var(--doomL)}
+.gn .iw.done u,.gn .iw.done s{text-decoration:line-through;text-decoration-color:var(--ink4);opacity:.5}
+.nfo{position:absolute;width:20px;height:20px;border-radius:50%;
+  border:.5px solid rgba(123,167,217,.55);background:rgba(123,167,217,.13);color:var(--bilgi);
+  font-size:11px;font-weight:600;display:grid;place-items:center;z-index:4;cursor:pointer;
+  backdrop-filter:blur(8px);transition:background .2s,transform .2s}
+.nfo:hover{background:rgba(123,167,217,.3);color:#fff;transform:scale(1.15)}
+
+#perde{position:fixed;inset:0;background:rgba(2,3,6,.72);backdrop-filter:blur(10px);z-index:80;
+  display:none;align-items:center;justify-content:center;padding:26px}
+#perde.ac{display:flex}
+.mdl{max-width:580px;width:100%;border-radius:20px;border:.5px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.07);backdrop-filter:blur(30px) saturate(140%);
+  padding:26px 28px 22px;box-shadow:0 34px 80px -24px #000}
+.mdl h3{margin:0 0 6px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.mdl .tr{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--bilgi);margin-bottom:13px;font-weight:600}
+.mdl p{margin:0;font-size:15.5px;line-height:1.64;color:var(--ink2);font-weight:300}
+.mdl button{margin-top:20px}
+
+.rdSar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(210px,.95fr);gap:20px;
+  align-items:center;margin-bottom:30px}
+#radar{width:100%;height:auto;display:block;max-height:min(50vh,420px)}
+.lgn{display:flex;flex-direction:column;gap:12px}
+.lgn>div{display:flex;gap:10px;align-items:flex-start}
+.lgn .sw{width:22px;height:0;margin-top:8px;flex:0 0 auto}
+.lgn .tx{font-size:12.5px;color:var(--ink3);line-height:1.45;font-weight:300}
+.lgn .tx b{display:block;color:var(--ink);font-weight:500;font-size:13px;margin-bottom:2px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:30px}
+.mini{border-radius:13px;background:var(--cam);border:.5px solid var(--camK);padding:11px 12px 7px;
+  backdrop-filter:blur(12px)}
+.miniB{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px;gap:8px}
+.miniB .a{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.miniB .g{font-size:11px}
+.mini .sub{font-size:9.5px;color:var(--ink4);margin-bottom:5px}
+.mini svg{width:100%;height:auto;display:block}
+
+.frm,.bnGrid,.vk{border-radius:15px;background:var(--cam);border:.5px solid var(--camK);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.frm{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;padding:15px 17px}
+.al{display:flex;flex-direction:column;gap:6px}
+.al input{font-family:ui-monospace,monospace;font-size:14px;color:var(--ink);
+  background:rgba(0,0,0,.30);border:.5px solid var(--camK);border-radius:9px;padding:9px 11px;width:104px}
+.al input:focus{outline:none;border-color:var(--doomL)}
+.al input.w{width:158px}
+.bnGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;padding:15px 17px;margin-bottom:26px}
+.bnGrid .al input{width:100%}
+.bnTop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.bnTop .hesap{font-size:12px;color:var(--doomL)}
+table.ct{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:12.5px;margin-bottom:26px}
+table.ct th{font-family:inherit;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink4);
+  text-align:right;padding:0 12px 9px;font-weight:600;border-bottom:.5px solid var(--camK)}
+table.ct th:nth-child(-n+2),table.ct td:nth-child(-n+2){text-align:left}
+table.ct td{padding:9px 12px;text-align:right;border-bottom:.5px solid rgba(255,255,255,.045);color:var(--ink2)}
+table.ct td.g{color:var(--doomL)}
+.vk{display:flex;gap:9px;flex-wrap:wrap;padding:15px 17px;align-items:center}
+.vk p{margin:0;font-size:12px;color:var(--ink3);flex:1 1 250px;line-height:1.55;font-weight:300}
+textarea.ak{width:100%;height:80px;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--ink3);
+  background:rgba(0,0,0,.30);border:.5px solid var(--camK);border-radius:9px;padding:10px;margin-top:9px;resize:vertical}
+
+nav{flex:0 0 auto;display:flex;justify-content:center;gap:34px;padding:8px 0 16px;
+  background:none;border:0;position:relative;z-index:5}
+.orb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:none;border:0;transition:transform .22s}
+.orb::before{content:'';position:absolute;inset:0;border-radius:50%;
+  background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.11);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  opacity:0;transform:scale(.82);transition:opacity .26s,transform .26s}
+.orb.on::before{opacity:1;transform:scale(1)}
+.orb:hover{transform:translateY(-1.5px)}
+.orb svg{width:19px;height:19px;stroke:var(--ink4);fill:none;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke .26s;position:relative;z-index:1}
+.orb.on svg{stroke:var(--ink)}
+.orb .e{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);font-size:8.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;transition:color .26s}
+.orb.on .e{color:var(--ink2)}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ——— dar pencere / bölünmüş sekme ——— */
+@media (max-width:1000px){
+  #rota{grid-template-columns:minmax(280px,44%) 1fr}
+  #brifing{padding:24px 28px}#bfMetin{font-size:15.5px}
+  .rdSar{grid-template-columns:1fr}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kd{padding:18px 18px 92px}
+}
+@media (max-width:820px){
+  #rota{grid-template-columns:1fr;grid-template-rows:minmax(0,1.05fr) minmax(0,.95fr)}
+  #uzay{border-top:.5px solid rgba(255,255,255,.055)}
+  #brifing{position:relative;inset:auto;height:100%;padding:18px 20px;justify-content:flex-start}
+  #bfMetin{font-size:14.5px;max-width:none}
+  .bfKunye{gap:20px;margin-top:16px;padding-top:14px}
+  .bfKunye .d{font-size:15px}
+  .sayac .n{font-size:26px}.ok .v{font-size:19px}.okumalar{gap:16px}
+  header{padding:11px 16px 7px}
+  .kd{padding:15px 14px 90px}
+  #kordon{display:none}
+  .ay{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .ayb{display:none}
+  .gn{min-height:auto}
+  .gn.bos{display:none}
+  .nfo{display:none}
+  #rotaHarita{min-width:760px}
+  .kdKaydir{overflow-x:auto}
+}
+@media (max-width:620px){
+  header{padding:9px 13px 6px;gap:12px}
+  .sayac .n{font-size:22px}.sayac .l{font-size:10px}
+  .ok .v{font-size:16.5px}.ok .s{font-size:9.5px}.okumalar{gap:12px}
+  .cap{font-size:9px}
+  #rota{grid-template-rows:minmax(0,1fr) minmax(0,.85fr)}
+  .serit{height:38px;padding:0 12px;gap:8px}
+  .serit .sa{font-size:11.5px;min-width:38px}.serit .br{font-size:11.5px}.serit .ko{display:none}
+  .kart{padding:13px 15px 11px;border-radius:16px}
+  .kSaat{font-size:21px}.kKonu{font-size:17px}.kKaynak{font-size:11.5px}
+  .kBlok{display:none}
+  .bt{padding:8px 12px;font-size:12px}
+  #brifing{padding:15px 16px}
+  #bfMetin{font-size:13.5px;line-height:1.55}
+  .bfKunye{gap:16px}.bfKunye .d{font-size:14px}
+  .bfBag p{font-size:12px}
+  .grid3{grid-template-columns:1fr}
+  .ay{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ist{gap:22px}.ist .d{font-size:18px}
+  .kd{padding:13px 12px 88px}
+  nav{gap:26px;padding:6px 0 12px}
+  .orb{width:38px;height:38px}.orb svg{width:17px;height:17px}
+}
+@media (max-height:560px){
+  header{padding:7px 16px 5px}
+  .sayac .n{font-size:22px}
+  #rota{grid-template-rows:minmax(0,1fr) minmax(0,.8fr)}
+  nav{padding:4px 0 9px}
+  .orb .e{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<canvas id="gok"></canvas>
+
+<header>
+  <div class="sayac"><span class="n m" id="kalan">–</span>
+    <span class="l">gün kaldı<b id="star">23 Ağustos</b></span></div>
+  <div class="okumalar">
+    <div class="ok"><div class="cap">Ölçülen</div><div class="v m" id="oP">–</div><div class="s m" id="oN">–</div></div>
+    <div class="ok hyl"><div class="cap">Parakete</div><div class="v m" id="hP">–</div><div class="s m" id="hN">–</div></div>
+  </div>
+</header>
+
+<main>
+  <section class="vw on" id="rota">
+    <div id="cark" class="dis"><svg id="ray"></svg><div class="sahne" id="sahne"></div></div>
+    <div id="uzay" class="dis"><div id="brifing"></div></div>
+  </section>
+  <section class="vw" id="seyir"><div class="kd" id="seyirIc"></div></section>
+  <section class="vw" id="olcum"><div class="kd" id="olcumIc"></div></section>
+</main>
+
+<nav>
+  <button class="orb on" data-v="rota" aria-label="Rota"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.8 9l6.4.6-4.8 4.2 1.4 6.3L12 16.8 6.2 20.1l1.4-6.3L2.8 9.6 9.2 9z"/></svg><span class="e">Rota</span></button>
+  <button class="orb" data-v="seyir" aria-label="Seyir"><svg viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="15.4" rx="2.6"/><path d="M3.2 9.6h17.6M8.2 3v3.6M15.8 3v3.6"/></svg><span class="e">Seyir</span></button>
+  <button class="orb" data-v="olcum" aria-label="Ölçüm"><svg viewBox="0 0 24 24"><path d="M12 3.4 20 8v8l-8 4.6L4 16V8z"/><path d="M12 8.6 15.8 10.8v4.2L12 17.2l-3.8-2.2v-4.2z"/></svg><span class="e">Ölçüm</span></button>
+</nav>
+
+<canvas id="toz"></canvas>
+<div id="perde"><div class="mdl"><div class="tr" id="mTr"></div><h3 id="mBas"></h3><p id="mMet"></p>
+  <button class="bt pri" onclick="document.getElementById('perde').classList.remove('ac')">Kapat</button></div></div>
+
+<script>
+const SURUM='2026-07-26a';
+const SINAV='2026-08-23', TABAN=40.269, KT=0.207, KK=0.277;
+const GOREVLER=[{"d": "2026-07-26", "b": "B", "t": "10:15–12:30", "br": "Farmakoloji", "k": "Kemoterapötikler", "src": "Yavuz Şahin SB sf 149–193 → Fast Track sf 90–112", "act": "soru", "tag": "pembe", "soru": 4.6, "sure": 2.25, "why": "İlk 30 dakika kitabı AÇMADAN soru çöz — 20 soru, körlemesine. Amaç doğru yapmak değil, neyi bilmediğini görmek; yanlışların kitapta neye odaklanacağını söyler. Geri getirme pratiği pasif okumadan belirgin şekilde üstün (Roediger & Karpicke, 2006). Sonra oku: Kemoterapötikler farmakolojinin tek en büyük konusu — 4.6 soru/sınav, 27 sayfa, 5.9 sayfa/soru. Farmakolojide %18 yapıyorsun; en ucuz netler burada.", "tur": "T", "kaz": 0.493}, {"d": "2026-07-26", "b": "C", "t": "14:45–17:00", "br": "Kadın Doğum", "k": "Obstetri", "src": "Fast Track sf 81–110", "act": "oku", "tag": "pembe", "soru": 3.8, "sure": 2.25, "why": "Kadın Doğumun %38i tek konuda ve 5 sınavdır fire vermiyor (3-4-4-4-4). 10 soruluk küçük branşın en yoğun noktası.", "tur": "K", "kaz": 0.341}, {"d": "2026-07-26", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Kardiyoloji videoları", "src": "Atilla Uslu · 1.5x · not alma", "act": "video", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Video erişimin 9 Ağustosta kapanıyor. 16.3 saatlik içeriği 13 güne yaydık. Kardiyoloji dahiliyenin en istikrarlı konusu: 5 sınavdır tam 3 soru.", "tur": "K", "kaz": 0.067}, {"d": "2026-07-27", "b": "A", "t": "08:15–09:45", "br": "Farmakoloji", "k": "Kemoterapötikler — soru", "src": "Yavuz Şahin Soru Bankası sf 149–193", "act": "soru", "tag": "pembe", "soru": 4.6, "sure": 1.5, "why": "Dün okuduğunu bugün geri çağır. Okuduktan sonraki ilk geri getirme kalıcılığın belkemiği (Roediger & Karpicke, 2006).", "tur": "T", "kaz": 0.329}, {"d": "2026-07-27", "b": "B", "t": "10:15–12:30", "br": "Farmakoloji", "k": "Kemoterapötikler + İmmünmodülatör", "src": "Fast Track sf 112–117", "act": "oku", "tag": "pembe", "soru": 4.6, "sure": 2.25, "why": "Bloğu kapat. İmmünmodülatörler kemoterapötiklerle aynı soru havuzunu paylaşıyor, ayrı çalışma değil devamı.", "tur": "T", "kaz": 0.493}, {"d": "2026-07-27", "b": "C", "t": "14:45–17:00", "br": "Kadın Doğum", "k": "Obstetri — bitir + çalışma soruları", "src": "Fast Track sf 81–110 · konu kitabı bölüm sonu", "act": "soru", "tag": "pembe", "soru": 3.8, "sure": 2.25, "why": "Obstetriyi kapat. TUSTIME konu kitabının bölüm sonu soruları senin tek kadın doğum soru kaynağın.", "tur": "K", "kaz": 0.341}, {"d": "2026-07-27", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Kardiyoloji videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Dahiliyenin en istikrarlı konusu: son 5 sınavda tam 3-3-3-3-3 soru, tek sapma yok. Erişimin 9-10 Ağustosta kapanıyor; 24 sa 25 dk'lık içerik 1.5x'te 16.3 saate iniyor ve 13 akşama yayıldı. Not alma yok — patoloji kitabında not alarak 20 saatlik videoyu 70 saate çıkardın, o lüksü bir daha karşılayamayız.", "tur": "K", "kaz": 0.067}, {"d": "2026-07-29", "b": "A", "t": "08:15–09:45", "br": "Kadın Doğum", "k": "Obstetri — tekrar", "src": "konu kitabı çalışma soruları", "act": "soru", "tag": "pembe", "soru": 3.8, "sure": 1.5, "why": "+2 gün aralığı. Aralıklı tekrar, hedef saklama süresinin %10-20si aralıkla en verimli (Cepeda ve ark., 2008).", "tur": "K", "kaz": 0.227}, {"d": "2026-07-29", "b": "B", "t": "10:15–12:30", "br": "Biyokimya", "k": "Aminoasitler + Proteinler", "src": "Fast Track sf 12–26", "act": "oku", "tag": "pembe", "soru": 7.4, "sure": 2.25, "why": "Programın en değerli sayfaları. Aminoasit bloğu tek başına biyokimyanın %42si: son 5 sınavda 7-8-8-8-6 soru, hiç fire yok. 31 sayfada 7.4 soru.", "tur": "T", "kaz": 0.417}, {"d": "2026-07-29", "b": "C", "t": "14:45–17:00", "br": "Genel Cerrahi", "k": "Temel Cerrahi (şok, travma yanıtı, yara, hemostaz)", "src": "TUSDATA Speetus sf 1–27", "act": "oku", "tag": "pembe", "soru": 5.8, "sure": 2.25, "why": "Genel cerrahinin dörtte biri bu 27 sayfada: 5.8 soru/sınav. Elindeki en verimli kitap (5.9 sayfa/soru). Videoyu bu yüzden kestik.", "tur": "K", "kaz": 0.259}, {"d": "2026-07-29", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Kardiyoloji videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Kardiyoloji bloğunun son parçası. Bu videoların çıktısı 9 Ağustosta Pediatri Kardiyolojiye bağlanacak: endokardit, perikardit ve kapak hastalıkları ikisinde de var. Şimdi sindirirsen pediatri tarafında sadece farkları öğrenirsin, iki soruyu birden alırsın.", "tur": "K", "kaz": 0.067}, {"d": "2026-07-30", "b": "A", "t": "08:15–09:45", "br": "Farmakoloji", "k": "Kemoterapötikler — 2. tekrar", "src": "Yavuz Şahin Soru Bankası", "act": "soru", "tag": "pembe", "soru": 4.6, "sure": 1.5, "why": "Üçüncü gün aralığı. Aralıklı tekrar, aynı süre tek seferde harcandığında elde edilenden belirgin şekilde fazla kalıcılık üretiyor; optimal aralık hedef saklama süresinin %10-20'si civarında (Cepeda ve ark., Psychological Science, 2008). Sınava 24 gün var, bu yüzden aralıklar 3 → 7 → 11 gün diye genişliyor.", "tur": "T", "kaz": 0.329}, {"d": "2026-07-30", "b": "B", "t": "10:15–12:30", "br": "Patoloji", "k": "Bakım seansı 1 — hızlı tarama", "src": "Emrullah Beyazyıldız SST · tüm kitap", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 2.25, "why": "Yeni öğrenme yok, unutmayı önleme. Patolojide %65.3e çıktın — bu senin en iyi branşın. Bakım yapılmazsa %50ye düşüş 0.58 puan götürür. Sayfa çevirerek tara, işaretli yerlerde dur.", "tur": "T", "kaz": 0.0}, {"d": "2026-07-30", "b": "C", "t": "14:45–17:00", "br": "Genel Cerrahi", "k": "Temel Cerrahi — devam", "src": "TUSDATA Speetus sf 1–27", "act": "oku", "tag": "pembe", "soru": 5.8, "sure": 2.25, "why": "27 sayfalık bloğu iki güne yaydık; yoğunluğu buna değer.", "tur": "K", "kaz": 0.259}, {"d": "2026-07-30", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Enfeksiyon videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Enfeksiyon da kardiyoloji gibi 5 sınavdır tam 3 soru.", "tur": "K", "kaz": 0.067}, {"d": "2026-07-31", "b": "A", "t": "08:15–09:45", "br": "Genel Cerrahi", "k": "Temel Cerrahi — soru", "src": "Levent Kodal Soru Bankası sf 5–63", "act": "soru", "tag": "pembe", "soru": 5.8, "sure": 1.5, "why": "Okumak bilgiyi tanıdık kılar, soru çözmek erişilebilir kılar. Sınavda ihtiyacın olan ikincisi. Temel Cerrahi bloğu 5.8 soru/sınav — genel cerrahinin dörtte biri — ve dün okudukların bugün soruya dönüşmezse önümüzdeki hafta kaybolur.", "tur": "K", "kaz": 0.173}, {"d": "2026-07-31", "b": "B", "t": "10:15–12:30", "br": "Biyokimya", "k": "Aminoasit metabolizması", "src": "Fast Track sf 69–86", "act": "oku", "tag": "pembe", "soru": 7.4, "sure": 2.25, "why": "Aminoasit bloğunun ikinci yarısı. Aynı 7.4 soruluk havuz.", "tur": "T", "kaz": 0.417}, {"d": "2026-07-31", "b": "C", "t": "14:45–17:00", "br": "Kadın Doğum", "k": "Reproduktif Endokrinoloji", "src": "Fast Track sf 5–39", "act": "oku", "tag": "turuncu", "soru": 2.8, "sure": 2.25, "why": "Branşın ikinci büyük konusu, 2.8 soru/sınav.", "tur": "K", "kaz": 0.341}, {"d": "2026-07-31", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Enfeksiyon videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Enfeksiyon da kardiyoloji gibi 5 sınavdır tam 3 soru veriyor: dahiliyenin iki çıpasından biri. Ayrıca 9 Ağustosta başlayacağın Mikrobiyoloji Bakteriyoloji ile doğrudan bağlantılı — etkeni bilmek ampirik tedavi sorusunu tek adımda çözdürüyor.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-01", "b": "A", "t": "08:15–09:45", "br": "Biyokimya", "k": "Aminoasitler — tekrar", "src": "Yavuz Şahin Biyokimya SB sf 123–171", "act": "soru", "tag": "pembe", "soru": 7.4, "sure": 1.5, "why": "Aminoasit bloğu programın en değerli 31 sayfası: biyokimyanın %42'si, son 5 sınavda 7-8-8-8-6 soru. Bu kadar yoğun bir havuz tek okumayla oturmaz; üç gün sonraki bu tekrar, bilgiyi sınav gününe taşıyacak zincirin ilk halkası.", "tur": "T", "kaz": 0.278}, {"d": "2026-08-01", "b": "B", "t": "10:15–12:30", "br": "Farmakoloji", "k": "Santral Sinir Sistemi", "src": "Fast Track sf 53–76", "act": "oku", "tag": "pembe", "soru": 3.2, "sure": 2.25, "why": "Farmakolojinin ikinci konusu: 3-3-3-4-3, hiç fire yok.", "tur": "T", "kaz": 0.493}, {"d": "2026-08-01", "b": "C", "t": "14:45–17:00", "br": "Genel Cerrahi", "k": "Meme + Mide", "src": "Speetus sf 36–44, 67–74", "act": "oku", "tag": "pembe", "soru": 3.6, "sure": 2.25, "why": "Meme 5 sınavdır tam 2 soru, 8 sayfa. Mide 1.6 soru, 7 sayfa. İkisi de 4 sayfa/soru — kitabın en ucuz iki bölümü.", "tur": "K", "kaz": 0.259}, {"d": "2026-08-01", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Nefroloji videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "turuncu", "soru": 2.2, "sure": 1.5, "why": "Nefroloji 2.2 soru/sınav ve 5 sınavın hepsinde çıkmış. Video takvimi sıkı: bugüne kadar yaklaşık 9 saat izlemiş olman gerekiyor, 8 Ağustos akşamı erişim bitiyor.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-02", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Sınav öncesi ısınma", "src": "hafif soru, yeni konu yok", "act": "soru", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Deneme günü. Ağır konu açma, sadece ısın.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-02", "b": "B", "t": "10:15–12:30", "br": "Dahiliye", "k": "DENEME 1 — Temel oturum", "src": "PreTUS 200 · cilt 8", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "İlk kalibrasyon noktası. Gerçek sınav saatinde, telefon kapalı, tek oturuş. BOŞ BIRAKMA YOK: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri sıfır, tek şık elersen pozitif.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-02", "b": "C", "t": "14:45–17:00", "br": "Dahiliye", "k": "DENEME 1 — Klinik oturum", "src": "PreTUS 200 · cilt 8", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Klinik oturum, gerçek sınav saatinde. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor. 9 Haziran denemende temelde 57 soru boş bırakmıştın — o bir hediyeydi.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-02", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Deneme analizi + video", "src": "yanlış defteri", "act": "analiz", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Her yanlışın NEDENİNİ yaz: bilmiyordum / karıştırdım / dikkatsizlik / okuma hatası. Netleri Ölçüm sekmesine gir — model kendini güncelleyecek.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-03", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Deneme 1 yanlışları", "src": "yanlış defteri", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Yanlışlar en yoğun bilgi kaynağın: neyi bilmediğini tahmin etmene gerek kalmadan ölçtün. Her yanlışı dört gruptan birine yaz — bilmiyordum, karıştırdım, dikkatsizlik, okuma hatası. Dördü dört farklı çözüm gerektiriyor ve sadece ilki çalışmakla düzeliyor.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-03", "b": "B", "t": "10:15–12:30", "br": "Farmakoloji", "k": "SSS — bitir + soru", "src": "Fast Track sf 53–76 · Yavuz Şahin SB sf 105–135", "act": "soru", "tag": "pembe", "soru": 3.2, "sure": 2.25, "why": "SSS farmakolojinin ikinci büyük konusu: 3-3-3-4-3, hiç fire yok. Bloğu bugün kapat ve aynı gün soruya geç — okuma ile geri getirme arasındaki mesafe ne kadar kısa olursa, bilginin tutunma ihtimali o kadar yüksek.", "tur": "T", "kaz": 0.493}, {"d": "2026-08-03", "b": "C", "t": "14:45–17:00", "br": "Kadın Doğum", "k": "Reproduktif Endokrinoloji — bitir", "src": "Fast Track sf 5–39 · konu kitabı soruları", "act": "soru", "tag": "turuncu", "soru": 2.8, "sure": 2.25, "why": "Reprodüktif endokrinoloji 2.8 soru/sınav. 7 Ağustosta Biyokimya Hormonlar bloğuna geldiğinde steroid sentez basamağını tekrar göreceksin — ikisi aynı bilginin iki yüzü, birini kavramak diğerinin ezberini anlamlı hale getiriyor.", "tur": "K", "kaz": 0.341}, {"d": "2026-08-03", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Hepatoloji videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "turuncu", "soru": 2.2, "sure": 1.5, "why": "Hepatoloji 2.2 soru/sınav. Üç gün sonra Genel Cerrahi Karaciğer + Portal HT bloğuna geleceksin: portal hipertansiyon ve pankreatit hem dahiliye hem cerrahi tarafından soruluyor. Dahiliyeyi önce görmen cerrahiyi ucuzlatıyor.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-04", "b": "A", "t": "08:15–09:45", "br": "Farmakoloji", "k": "SSS — tekrar", "src": "Yavuz Şahin SB", "act": "soru", "tag": "pembe", "soru": 3.2, "sure": 1.5, "why": "Üç gün önce okuduğun SSS bloğunun geri çağrılması. Tekrar, kitabı yeniden okumak değil soru çözmek demek: Dunlosky ve ark. (2013) soru çözmeyi 'yüksek fayda', yeniden okumayı ve altını çizmeyi 'düşük fayda' sınıfına koyuyor.", "tur": "T", "kaz": 0.329}, {"d": "2026-08-04", "b": "B", "t": "10:15–12:30", "br": "Biyokimya", "k": "Lipidler", "src": "Fast Track sf 48–69", "act": "oku", "tag": "pembe", "soru": 3.0, "sure": 2.25, "why": "3.0 soru/sınav. Bir sınavda 6 soru çıktı — dalgalı ama büyük.", "tur": "T", "kaz": 0.417}, {"d": "2026-08-04", "b": "C", "t": "14:45–17:00", "br": "Genel Cerrahi", "k": "Kolon-Rektum + Apendiks + Perianal", "src": "Speetus sf 80–98", "act": "oku", "tag": "sari", "soru": 1.6, "sure": 2.25, "why": "Kolon-rektum yükselen trendde: 1-1-1-2-3. Son iki sınavda artmış. 15 sayfada 1.6 soru, apendiks ve perianal bölge dahil — genel cerrahinin orta bantta ama istikrarlı bir parçası.", "tur": "K", "kaz": 0.259}, {"d": "2026-08-04", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Romatoloji videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "turuncu", "soru": 2.2, "sure": 1.5, "why": "Romatoloji 2.2 soru/sınav, 5 sınavın hepsinde var. Video bütçende dört gün kaldı; bu noktada yaklaşık 12 saati bitirmiş olman gerekiyor.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-05", "b": "A", "t": "08:15–09:45", "br": "Genel Cerrahi", "k": "Meme + Mide — soru", "src": "Levent Kodal SB sf 109–175", "act": "soru", "tag": "pembe", "soru": 3.6, "sure": 1.5, "why": "Meme 5 sınavdır tam 2 soru ve Speetus'ta sadece 8 sayfa — 4.0 sayfa/soru ile kitabın en ucuz bölümü. Mide 7 sayfada 1.6 soru. Dört gün önce okuduklarını bugün soruya çevirerek kapatıyorsun.", "tur": "K", "kaz": 0.173}, {"d": "2026-08-05", "b": "B", "t": "10:15–12:30", "br": "Farmakoloji", "k": "Endokrin + KVS", "src": "Fast Track sf 44–53, 25–44", "act": "oku", "tag": "pembe", "soru": 4.6, "sure": 2.25, "why": "Endokrin 9 sayfada 2.8 soru — kitabın en ucuz bölümü (3.2 sayfa/soru).", "tur": "T", "kaz": 0.493}, {"d": "2026-08-05", "b": "C", "t": "14:45–17:00", "br": "Kadın Doğum", "k": "Genel Jinekoloji", "src": "Fast Track sf 39–62", "act": "oku", "tag": "turuncu", "soru": 2.6, "sure": 2.25, "why": "Son kadın doğum bloğu. Jinekolojik Onkolojiyi atlıyoruz: 19 sayfada 0.8 soru.", "tur": "K", "kaz": 0.341}, {"d": "2026-08-05", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Göğüs Hastalıkları videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "turuncu", "soru": 2.0, "sure": 1.5, "why": "Göğüs hastalıkları 5 sınavdır tam 2 soru. Video erişimine üç gün kaldı — bugün ve yarın yoğunlaş, 8 Ağustos akşamı ne kalırsa o gün bitmek zorunda.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-06", "b": "A", "t": "08:15–09:45", "br": "Biyokimya", "k": "Lipidler — soru", "src": "Yavuz Şahin SB sf 55–89", "act": "soru", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Lipidler 3.0 soru/sınav ve bir sınavda 6 soruya kadar çıkmış — dalgalı ama büyük bir havuz. İki gün önce okudun, bugün geri çağırıyorsun; ilk tekrar aralığı en kısa olan, çünkü unutma eğrisi en dik başlangıçta.", "tur": "T", "kaz": 0.278}, {"d": "2026-08-06", "b": "B", "t": "10:15–12:30", "br": "Patoloji", "k": "Bakım seansı 2", "src": "Emrullah Beyazyıldız SST", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 2.25, "why": "7 gün aralıkla ikinci bakım. Genişleyen aralık.", "tur": "T", "kaz": 0.0}, {"d": "2026-08-06", "b": "C", "t": "14:45–17:00", "br": "Genel Cerrahi", "k": "Karaciğer + Portal HT + Pankreas", "src": "Speetus sf 103–112, 119–128", "act": "oku", "tag": "turuncu", "soru": 2.4, "sure": 2.25, "why": "Karaciğer ve pankreas ikisi de 1.2 soru/sınav. Üç gün önce izlediğin Dahiliye Hepatoloji videolarının cerrahi karşılığı: portal hipertansiyon, pankreatit ve safra yolu tıkanıklığı iki branşta da dönüyor. İkinci kez gördüğün için bu blok ilkinden hızlı geçecek.", "tur": "K", "kaz": 0.259}, {"d": "2026-08-06", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Endokrin videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "turuncu", "soru": 2.0, "sure": 1.5, "why": "Endokrin 5 sınavdır tam 2 soru. Dün Farmakoloji Endokrin bloğunu bitirdin: antidiyabetikler ve tiroid ilaçları hem farmakoloji hem dahiliye sorusu olarak çıkıyor. Ardışık olmaları kasıtlı.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-07", "b": "A", "t": "08:15–09:45", "br": "Kadın Doğum", "k": "Jinekoloji — soru", "src": "konu kitabı çalışma soruları", "act": "soru", "tag": "turuncu", "soru": 2.6, "sure": 1.5, "why": "Jinekoloji 2.6 soru/sınav. Kadın doğumun üç ana konusu branşın %92'sini kapsıyor ve hepsini bitirdin; bu tekrarla blok kapanıyor. Jinekolojik onkolojiyi hiç açmadık — 19 sayfada 0.8 soru, 23.8 sayfa/soru ile programın en pahalı bölümüydü.", "tur": "K", "kaz": 0.227}, {"d": "2026-08-07", "b": "B", "t": "10:15–12:30", "br": "Biyokimya", "k": "Karbonhidratlar + Hormonlar", "src": "Fast Track sf 27–48, 109–115", "act": "oku", "tag": "pembe", "soru": 4.8, "sure": 2.25, "why": "Hormonlar 6 sayfada 2.2 soru — biyokimyanın en ucuz bölümü (2.7 sayfa/soru).", "tur": "T", "kaz": 0.417}, {"d": "2026-08-07", "b": "C", "t": "14:45–17:00", "br": "Fizyoloji", "k": "Sinir Sistemi", "src": "TUSTIME Fizyoloji sf 22–77 · kitabın dolu", "act": "tekrar", "tag": "turuncu", "soru": 2.4, "sure": 2.25, "why": "Bu kitabı daha önce doldurmuştun. Tanıdık materyal — hızlı git, ezber yerlerinde dur.", "tur": "T", "kaz": 2.6}, {"d": "2026-08-07", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Hematoloji + Onkoloji videoları", "src": "Atilla Uslu · 1.5x", "act": "video", "tag": "pembe", "soru": 3.6, "sure": 1.5, "why": "Hematoloji 1.8, onkoloji 1.8 soru/sınav. Video erişiminin son tam günü; yarın deneme var ve akşam ne kalırsa bitmek zorunda.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-08", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Sınav öncesi ısınma", "src": "hafif soru", "act": "soru", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Deneme günü. Ağır konu açma — yeni bilgi yükleyerek girdiğin sınav, hem o bilgiyi kaybettirir hem ölçümü bulandırır. Hafif soruyla zihni sınav moduna sok, o kadar.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-08", "b": "B", "t": "10:15–12:30", "br": "Dahiliye", "k": "DENEME 2 — Temel oturum", "src": "PreTUS 200 · cilt 7", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "İkinci kalibrasyon. Faz 1in çıktısını ölçüyoruz.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-08", "b": "C", "t": "14:45–17:00", "br": "Dahiliye", "k": "DENEME 2 — Klinik oturum", "src": "PreTUS 200 · cilt 7", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Faz 1'in kapanış ölçümü. 13 günde farmakoloji, biyokimya, genel cerrahi, kadın doğum ve fizyolojinin yüksek getirili konularını gördün; bu deneme onların ne kadarının tutunduğunu söyleyecek. Boş bırakma yok.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-08", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "SON GÜN — kalan tüm videolar", "src": "Atilla Uslu · erişim yarın kapanıyor", "act": "video", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Erişimin bu gece bitiyor. Ne kaldıysa bugün bitir; yarın bu kaynak yok.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-09", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Deneme 2 yanlışları", "src": "yanlış defteri", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Netleri Ölçüm sekmesine gir — parakete sıfırlanıp yeni ölçümden başlayacak ve güç matrisi hangi branşta beklentinin altında kaldığını gösterecek. Bu, programın kendini düzelttiği andır; atlarsan model kör kalır.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-09", "b": "B", "t": "10:15–12:30", "br": "Mikrobiyoloji", "k": "Bakteriyoloji", "src": "TUSTIME konu kitabı sf 87–190 · kitabın dolu", "act": "tekrar", "tag": "pembe", "soru": 6.4, "sure": 2.25, "why": "Mikrobiyolojinin %36sı: 6.4 soru/sınav, 8-6-5-6-7. Kitabı daha önce doldurmuştun ama unuttun — hatırlama, sıfırdan öğrenmeden çok daha ucuz.", "tur": "T", "kaz": 0.62}, {"d": "2026-08-09", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Kardiyoloji", "src": "Klinisyen Vaka sf 109–161", "act": "soru", "tag": "turuncu", "soru": 2.4, "sure": 2.25, "why": "Pediatrinin en büyük konusu ve yükselen trend: 1-2-3-3-3. Pediatri 22 konuya dağılmış, kısa yol yok — en yoğun noktadan başlıyoruz.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-09", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Kardiyoloji + Enfeksiyon soruları", "src": "Atilla Uslu Sorularla Son Tekrar", "act": "soru", "tag": "pembe", "soru": 6.0, "sure": 1.5, "why": "Video bitti, sıra soruya geldi. İzlediğin konuların sorularını çöz.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-10", "b": "A", "t": "08:15–09:45", "br": "Farmakoloji", "k": "Kemoterapötikler — 3. tekrar", "src": "Yavuz Şahin SB", "act": "soru", "tag": "pembe", "soru": 4.6, "sure": 1.5, "why": "+11 gün. En uzun aralık, en güçlü pekiştirme.", "tur": "T", "kaz": 0.329}, {"d": "2026-08-10", "b": "B", "t": "10:15–12:30", "br": "Mikrobiyoloji", "k": "Bakteriyoloji — devam", "src": "TUSTIME konu kitabı sf 87–190", "act": "tekrar", "tag": "pembe", "soru": 6.4, "sure": 2.25, "why": "103 sayfa ile programın en büyük tek bloğu, ama mikrobiyolojinin %36'sını taşıyor: 6.4 soru/sınav, 8-6-5-6-7. Kitabı aylar önce doldurmuştun — bu sıfırdan öğrenme değil hatırlama, ve hatırlama çok daha ucuz.", "tur": "T", "kaz": 0.62}, {"d": "2026-08-10", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Kardiyoloji bitir + Yenidoğan", "src": "Klinisyen Vaka sf 109–161, 1–40", "act": "soru", "tag": "pembe", "soru": 4.6, "sure": 2.25, "why": "Yenidoğan 2.2 soru/sınav ve 5 sınavdır fire vermiyor. 26 Temmuzda çalıştığın Kadın Doğum Obstetri bloğunun devamı: gebelik komplikasyonu ile yenidoğan sonucu aynı vakanın iki ucu, sorular sık sık ikisini birden yokluyor.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-10", "b": "D", "t": "18:15–19:45", "br": "Küçük Stajlar", "k": "Acil Tıp + Nükleer Tıp", "src": "TUSTIME Küçük Stajlar sf 194–206 · kitabın dolu", "act": "tekrar", "tag": "turuncu", "soru": 2.8, "sure": 1.5, "why": "Küçük stajlar 22 soru — dahiliye kadar büyük ve senin kör noktan. Acil Tıp 6 sayfada 1.8 soru: tüm programın en ucuz bölümü (3.3 sayfa/soru).", "tur": "K", "kaz": 0.293}, {"d": "2026-08-11", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Sınav öncesi ısınma", "src": "hafif soru", "act": "soru", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Deneme günü. Sabah bloğu ısınma; yeni konu açma. Bugünkü ölçüm Faz 2'nin ilk üç gününü kapsıyor — mikrobiyoloji ve pediatrinin ilk çıktısını göreceğiz.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-11", "b": "B", "t": "10:15–12:30", "br": "Dahiliye", "k": "DENEME 3 — Temel oturum", "src": "PreTUS 200 · cilt 6", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-11", "b": "C", "t": "14:45–17:00", "br": "Dahiliye", "k": "DENEME 3 — Klinik oturum", "src": "PreTUS 200 · cilt 6", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-11", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Deneme analizi", "src": "yanlış defteri", "act": "analiz", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Her yanlışın NEDENİNİ yaz: bilmiyordum / karıştırdım / dikkatsizlik / okuma hatası. Sonra netleri Ölçüm sekmesine gir — parakete sıfırlanıp yeni ölçümden başlayacak.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-12", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Deneme 3 yanlışları", "src": "yanlış defteri", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Yanlışlar en yoğun bilgi kaynağın: neyi bilmediğini zaten ölçtün, şimdi kapat.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-12", "b": "B", "t": "10:15–12:30", "br": "Anatomi", "k": "Nöroanatomi — MSS", "src": "Anatomi Fast Track sf 90–106", "act": "oku", "tag": "pembe", "soru": 4.2, "sure": 2.25, "why": "Anatominin %36sı tek konuda: 3-4-4-5-5, yükselen. Fast Track 35 sayfa, TTS 83 sayfa — aynı soru, 3 kat ucuz. Anatomi 3.3 saat/net ediyor, temel eşiği 5.67nin çok altında.", "tur": "T", "kaz": 0.762}, {"d": "2026-08-12", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Yenidoğan bitir + Nefroloji", "src": "Klinisyen Vaka sf 1–40, 336–358", "act": "soru", "tag": "pembe", "soru": 4.0, "sure": 2.25, "why": "Pediatri nefroloji 1.8 soru/sınav. Pediatri 22 konuya dağılmış ve en büyük konusu sadece 2.4 soru — kısa yolu olmayan tek branş. Bu yüzden en sona ve en uzuna bırakıldı: ucuz branşları önce bitirip kalan bütçeyi buraya yığıyoruz.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-12", "b": "D", "t": "18:15–19:45", "br": "Küçük Stajlar", "k": "Göğüs + Kalp Damar Cerrahisi · FTR", "src": "TUSTIME sf 180–194, 127–135", "act": "tekrar", "tag": "pembe", "soru": 3.0, "sure": 1.5, "why": "Göğüs + kalp damar cerrahisi 14 sayfada 2.0 soru (7.0 sayfa/soru), FTR 8 sayfada 1.0 soru. Küçük stajlar 22 soru getiriyor — dahiliye ile aynı ölçekte — ve deneme takip Excel'inde hiç satırı yoktu. Kitabın zaten dolu olduğu için burası programın en ucuz alanı.", "tur": "K", "kaz": 0.293}, {"d": "2026-08-13", "b": "A", "t": "08:15–09:45", "br": "Anatomi", "k": "Nöroanatomi — çıkmış sorular", "src": "TTS Anatomi sf 198–281", "act": "soru", "tag": "pembe", "soru": 4.2, "sure": 1.5, "why": "Fast Track yapıyı verdi, TTS neyin sorulduğunu verecek. Soruyu çöz, açıklamayı oku, şıkları da öğren.", "tur": "T", "kaz": 0.508}, {"d": "2026-08-13", "b": "B", "t": "10:15–12:30", "br": "Anatomi", "k": "Nöroanatomi — PSS + Pleksuslar + Duyu", "src": "Fast Track sf 106–115, 49–55, 115–119", "act": "oku", "tag": "pembe", "soru": 4.2, "sure": 2.25, "why": "Nöroanatominin ikinci yarısı. Pleksuslar ve dermatom haritası, 15 Ağustostaki Küçük Stajlar Nöroşirurji bloğunun temeli: lokalizasyon sorusu aslında pleksus sorusudur. Fast Track'te 35 sayfa, TTS'te 83 — aynı 4.2 soru için üç kat ucuz.", "tur": "T", "kaz": 0.762}, {"d": "2026-08-13", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Nöroloji + Metabolik hastalıklar", "src": "Klinisyen Vaka sf 91–109, 248–284", "act": "soru", "tag": "pembe", "soru": 3.0, "sure": 2.25, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-13", "b": "D", "t": "18:15–19:45", "br": "Küçük Stajlar", "k": "Halk Sağlığı + Çocuk Cerrahisi", "src": "TUSTIME sf 118–127, 162–171", "act": "tekrar", "tag": "turuncu", "soru": 2.0, "sure": 1.5, "why": "İkisi de 5 sınavdır tam 1 soru — garanti havuz.", "tur": "K", "kaz": 0.293}, {"d": "2026-08-14", "b": "A", "t": "08:15–09:45", "br": "Mikrobiyoloji", "k": "Bakteriyoloji — soru", "src": "Feyyaz Akay Oldies sf 64–84", "act": "soru", "tag": "pembe", "soru": 6.4, "sure": 1.5, "why": "+5 gün. Akayın \"oldies\" bölümü klasikleşmiş sorular — tam aradığımız şey.", "tur": "T", "kaz": 0.413}, {"d": "2026-08-14", "b": "B", "t": "10:15–12:30", "br": "Patoloji", "k": "Bakım seansı 3", "src": "Emrullah Beyazyıldız SST", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 2.25, "why": "Sekiz gün aralıkla üçüncü bakım. Patolojide %65.3'tesin ve bu senin ölçülmüş tavanın; yeni öğrenmenin getirisi sıfıra yakın ama bakımsız bırakılırsa %50'ye düşer ve 0.58 puan kaybettirir. Hızlı tara, işaretli yerlerde dur.", "tur": "T", "kaz": 0.0}, {"d": "2026-08-14", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Göğüs + Onkoloji", "src": "Klinisyen Vaka sf 161–174, 309–336", "act": "soru", "tag": "turuncu", "soru": 2.6, "sure": 2.25, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-14", "b": "D", "t": "18:15–19:45", "br": "Küçük Stajlar", "k": "Anestezi + Ortopedi", "src": "TUSTIME sf 171–180, 135–150", "act": "tekrar", "tag": "turuncu", "soru": 2.6, "sure": 1.5, "why": "Yanlışlar en yoğun bilgi kaynağın: neyi bilmediğini zaten ölçtün, şimdi kapat.", "tur": "K", "kaz": 0.293}, {"d": "2026-08-15", "b": "A", "t": "08:15–09:45", "br": "Pediatri", "k": "Kardiyoloji — tekrar", "src": "Klinisyen Vaka", "act": "soru", "tag": "turuncu", "soru": 2.4, "sure": 1.5, "why": "Altı gün önce başladığın pediatri kardiyolojinin geri çağrılması. 2.4 soru/sınav ile pediatrinin en büyük konusu ve yükselen trendde: 1-2-3-3-3.", "tur": "K", "kaz": 0.246}, {"d": "2026-08-15", "b": "B", "t": "10:15–12:30", "br": "Mikrobiyoloji", "k": "Viroloji", "src": "TUSTIME konu kitabı sf 190–259", "act": "tekrar", "tag": "turuncu", "soru": 2.8, "sure": 2.25, "why": "Viroloji 2.8 soru/sınav, 5 sınavdır fire yok. Dün patoloji bakım seansındaydın — viral hepatit ve HPV, patolojide neoplazi ve kronik inflamasyon bağlantısıyla geri dönüyor. İki branşın kesiştiği yeri iki gün üst üste görmen kasıtlı.", "tur": "T", "kaz": 0.62}, {"d": "2026-08-15", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "İmmünoloji + Endokrinoloji", "src": "Klinisyen Vaka sf 186–207, 226–248", "act": "soru", "tag": "turuncu", "soru": 2.4, "sure": 2.25, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-15", "b": "D", "t": "18:15–19:45", "br": "Küçük Stajlar", "k": "Dermatoloji + Nöroşirurji", "src": "TUSTIME sf 46–66, 32–46", "act": "tekrar", "tag": "pembe", "soru": 3.4, "sure": 1.5, "why": "Dermatoloji 5 sınavdır tam 2 soru. Nöroşirurji 1.4 soru ve iki gün önce bitirdiğin pleksus-dermatom haritasıyla doğrudan bağlantılı: nöroşirurji sorularının çoğu lokalizasyon sorusudur.", "tur": "K", "kaz": 0.293}, {"d": "2026-08-16", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Sınav öncesi ısınma", "src": "hafif soru", "act": "soru", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Deneme günü. Faz 2'nin büyük bölümü arkanda: mikrobiyoloji, pediatri, anatomi ve küçük stajlar. Bu ölçüm son 6 günün çıktısını gösterecek. Isınma dışında yeni konu yok.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-16", "b": "B", "t": "10:15–12:30", "br": "Dahiliye", "k": "DENEME 4 — Temel oturum", "src": "PreTUS 200 · cilt 5", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-16", "b": "C", "t": "14:45–17:00", "br": "Dahiliye", "k": "DENEME 4 — Klinik oturum", "src": "PreTUS 200 · cilt 5", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-16", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Deneme analizi", "src": "yanlış defteri", "act": "analiz", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Her yanlışın NEDENİNİ yaz: bilmiyordum / karıştırdım / dikkatsizlik / okuma hatası. Sonra netleri Ölçüm sekmesine gir — parakete sıfırlanıp yeni ölçümden başlayacak.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-17", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Deneme 4 yanlışları", "src": "yanlış defteri", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Yanlışlar en yoğun bilgi kaynağın: neyi bilmediğini zaten ölçtün, şimdi kapat.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-17", "b": "B", "t": "10:15–12:30", "br": "Anatomi", "k": "Kaslar + Sindirim", "src": "Fast Track sf 28–49, 77–90", "act": "oku", "tag": "pembe", "soru": 4.0, "sure": 2.25, "why": "Kaslar 2.2 soru 21 sayfa, Sindirim 1.8 soru 13 sayfa. TTSte aynı konular 62 ve 26 sayfa.", "tur": "T", "kaz": 0.762}, {"d": "2026-08-17", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Acil + Büyüme-Gelişme + Romatoloji", "src": "Klinisyen Vaka sf 368–380, 48–52, 358–368", "act": "soru", "tag": "pembe", "soru": 3.4, "sure": 2.25, "why": "Pediatride yetiştiğimiz son blok. 26 Temmuzda çalıştığın Genel Cerrahi Temel Cerrahi bloğuyla bağlantılı: şok ve sıvı-elektrolit yaklaşımı erişkin ile çocukta ortak, sadece dozlar ve eşikler değişiyor. Farkları yaz, yoksa sınavda karışır.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-17", "b": "D", "t": "18:15–19:45", "br": "Mikrobiyoloji", "k": "Temel Mikrobiyoloji + Mikoloji/Parazitoloji", "src": "TUSTIME sf 5–47, 259–321", "act": "tekrar", "tag": "pembe", "soru": 7.0, "sure": 1.5, "why": "Mikoloji ve parazitoloji 5 sınavdır sabit 2şer soru — garanti havuz, ucuz.", "tur": "T", "kaz": 0.413}, {"d": "2026-08-18", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Sınav öncesi ısınma", "src": "hafif soru", "act": "soru", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Faz 3'ün ilk günü ve beşinci deneme. Bu fazda sıfır yeni konu var: sınava beş gün kala öğrenilen bilgi yeterince tekrar edilemediği için kalıcı olmuyor. Buradan sonrası tamamen geri getirme.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-18", "b": "B", "t": "10:15–12:30", "br": "Dahiliye", "k": "DENEME 5 — Temel oturum", "src": "PreTUS 200 · cilt 4", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-18", "b": "C", "t": "14:45–17:00", "br": "Dahiliye", "k": "DENEME 5 — Klinik oturum", "src": "PreTUS 200 · cilt 4", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-18", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Deneme analizi", "src": "yanlış defteri", "act": "analiz", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Her yanlışın NEDENİNİ yaz: bilmiyordum / karıştırdım / dikkatsizlik / okuma hatası. Sonra netleri Ölçüm sekmesine gir — parakete sıfırlanıp yeni ölçümden başlayacak.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-19", "b": "A", "t": "08:15–09:45", "br": "Biyokimya", "k": "Aminoasit + Hormonlar — son tekrar", "src": "Yavuz Şahin SB", "act": "soru", "tag": "pembe", "soru": 9.6, "sure": 1.5, "why": "Faz 3 başladı: sıfır yeni konu, sadece geri getirme.", "tur": "T", "kaz": 0.278}, {"d": "2026-08-19", "b": "B", "t": "10:15–12:30", "br": "Farmakoloji", "k": "Kemoterapötikler + SSS + Endokrin — son tekrar", "src": "Yavuz Şahin SB", "act": "soru", "tag": "pembe", "soru": 10.6, "sure": 2.25, "why": "Farmakolojinin %59u bu üç konuda. Son tekrar.", "tur": "T", "kaz": 0.493}, {"d": "2026-08-19", "b": "C", "t": "14:45–17:00", "br": "Genel Cerrahi", "k": "Temel Cerrahi + Meme + Mide — son tekrar", "src": "Levent Kodal SB", "act": "soru", "tag": "pembe", "soru": 9.4, "sure": 2.25, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "K", "kaz": 0.259}, {"d": "2026-08-19", "b": "D", "t": "18:15–19:45", "br": "Küçük Stajlar", "k": "KBB + Üroloji + kalan", "src": "TUSTIME sf 105–118, 150–162", "act": "tekrar", "tag": "turuncu", "soru": 2.2, "sure": 1.5, "why": "KBB 1.2, üroloji 1.0 soru/sınav. Küçük stajların düşük öncelikli kuyruğu — yetiştiğin kadar. Yetişmezse sorun değil; bu bloğu bilerek en sona koyduk çünkü kalan her şey ondan daha değerli.", "tur": "K", "kaz": 0.293}, {"d": "2026-08-20", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Sınav öncesi ısınma", "src": "hafif soru", "act": "soru", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Son deneme günü. Bundan sonra ölçüm yok, sadece tekrar. Isınma bloğunda yeni bir şey açma.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-20", "b": "B", "t": "10:15–12:30", "br": "Dahiliye", "k": "DENEME 6 — Temel oturum", "src": "PreTUS 200 · cilt 3", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Son ölçüm. Bu denemenin netlerini girdiğinde parakete son kez sıfırlanacak ve sınava kadar kalan iki günün beklenen katkısını göreceksin. Gerçek sınav saatinde, tek oturuşta, boş bırakmadan.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-20", "b": "C", "t": "14:45–17:00", "br": "Dahiliye", "k": "DENEME 6 — Klinik oturum", "src": "PreTUS 200 · cilt 3", "act": "deneme", "tag": "ölçüm", "soru": 0.0, "sure": 2.25, "why": "Gerçek sınav saatinde, tek oturuş, telefon kapalı. Boş bırakma yok: 5 şıkta yanlışın bedeli 0.25, rastgele işaretlemenin beklenen değeri tam sıfır, tek şık bile elersen pozitife geçiyor.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-20", "b": "D", "t": "18:15–19:45", "br": "Dahiliye", "k": "Deneme analizi", "src": "yanlış defteri", "act": "analiz", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "Her yanlışın NEDENİNİ yaz: bilmiyordum / karıştırdım / dikkatsizlik / okuma hatası. Sonra netleri Ölçüm sekmesine gir — parakete sıfırlanıp yeni ölçümden başlayacak.", "tur": "K", "kaz": 0.0}, {"d": "2026-08-21", "b": "A", "t": "08:15–09:45", "br": "Anatomi", "k": "Nöroanatomi — son tekrar", "src": "Fast Track + TTS", "act": "soru", "tag": "pembe", "soru": 4.2, "sure": 1.5, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "T", "kaz": 0.508}, {"d": "2026-08-21", "b": "B", "t": "10:15–12:30", "br": "Patoloji", "k": "Bakım seansı 4 — son", "src": "Emrullah Beyazyıldız SST", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 2.25, "why": "Dördüncü ve son patoloji bakımı, yedi gün aralıkla. Patoloji senin en güçlü branşın ve sınava iki gün kala son kez tazeleniyor — bu seans 18.2 sorunun yaklaşık 12'sini korumak için.", "tur": "T", "kaz": 0.0}, {"d": "2026-08-21", "b": "C", "t": "14:45–17:00", "br": "Pediatri", "k": "Kardiyoloji + Yenidoğan — son tekrar", "src": "Klinisyen Vaka", "act": "soru", "tag": "pembe", "soru": 4.6, "sure": 2.25, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "K", "kaz": 0.369}, {"d": "2026-08-21", "b": "D", "t": "18:15–19:45", "br": "Mikrobiyoloji", "k": "Bakteriyoloji — son tekrar", "src": "Feyyaz Akay Oldies", "act": "soru", "tag": "pembe", "soru": 6.4, "sure": 1.5, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "T", "kaz": 0.413}, {"d": "2026-08-22", "b": "A", "t": "08:15–09:45", "br": "Dahiliye", "k": "Tüm denemelerin yanlışları", "src": "yanlış defteri", "act": "tekrar", "tag": "bakım", "soru": 0.0, "sure": 1.5, "why": "6 denemenin yanlış defteri: en yoğun bilgi kaynağın.", "tur": "K", "kaz": 0.067}, {"d": "2026-08-22", "b": "B", "t": "10:15–12:30", "br": "Kadın Doğum", "k": "Obstetri + Jinekoloji — son tekrar", "src": "Fast Track + konu kitabı soruları", "act": "soru", "tag": "pembe", "soru": 6.4, "sure": 2.25, "why": "Isınma bloğu. Deneme günü ağır konu açma; zihni sınav moduna sok, yeni bilgi yükleme.", "tur": "K", "kaz": 0.341}, {"d": "2026-08-22", "b": "C", "t": "14:45–17:00", "br": "Küçük Stajlar", "k": "Yüksek getiri konu taraması", "src": "TUSTIME Küçük Stajlar", "act": "tekrar", "tag": "turuncu", "soru": 2.2, "sure": 2.25, "why": "Yanlışlar en yoğun bilgi kaynağın: neyi bilmediğini zaten ölçtün, şimdi kapat.", "tur": "K", "kaz": 0.44}, {"d": "2026-08-22", "b": "D", "t": "18:15–19:00", "br": "Dahiliye", "k": "19:00da bitir", "src": "hazırlık", "act": "dur", "tag": "bakım", "soru": 0.0, "sure": 0.75, "why": "Yeni konu yok. Belgelerini, kalemini, adresini hazırla. Normal saatinde yat: uyku olmadan yarın bildiklerine erişemezsin (Rasch & Born, 2013).", "tur": "K", "kaz": 0.0}], BAGLAR=[["2026-07-26|B", "2026-08-09|B", "Antibiyotik etki mekanizması ile bakteri duvarı ve ribozom yapısı aynı bilgi; biri diğerinin yarısını hazır veriyor", "Farmakoloji · Kemoterapötikler", "Mikrobiyoloji · Bakteriyoloji"], ["2026-08-09|B", "2026-08-09|D", "Etkeni bilmek, ampirik tedavi sorusunu tek adımda çözdürüyor", "Mikrobiyoloji · Bakteriyoloji", "Dahiliye · Kardiyoloji + Enfeksiyon soruları"], ["2026-07-29|B", "2026-08-13|C", "Kalıtsal metabolik hastalıklar aminoasit yolaklarının klinik yüzü", "Biyokimya · Aminoasitler + Proteinler", "Pediatri · Nöroloji + Metabolik hastalıklar"], ["2026-07-31|C", "2026-08-07|B", "Steroid sentez basamağı ikisinde de dönüyor; birini kavramak diğerinin ezberini anlamlı hale getiriyor", "Kadın Doğum · Reproduktif Endokrinoloji", "Biyokimya · Karbonhidratlar + Hormonlar"], ["2026-08-07|C", "2026-08-12|B", "Yolu fizyolojiden bilmek, anatomik lokalizasyonu ezber olmaktan çıkarıyor", "Fizyoloji · Sinir Sistemi", "Anatomi · Nöroanatomi — MSS"], ["2026-08-01|B", "2026-08-07|C", "Nörotransmitter fizyolojisi, SSS ilaçlarının etki mekanizmasının kendisi", "Farmakoloji · Santral Sinir Sistemi", "Fizyoloji · Sinir Sistemi"], ["2026-08-13|B", "2026-08-15|D", "Pleksus ve dermatom haritası, nöroşirurji lokalizasyon sorusunun kendisi", "Anatomi · Nöroanatomi — PSS + Pleksuslar + Duyu", "Küçük Stajlar · Dermatoloji + Nöroşirurji"], ["2026-07-29|C", "2026-08-17|C", "Şok ve sıvı-elektrolit yaklaşımı erişkin-çocuk ortak; sadece dozlar değişiyor", "Genel Cerrahi · Temel Cerrahi (şok, travma yanıtı, yara, hemostaz)", "Pediatri · Acil + Büyüme-Gelişme + Romatoloji"], ["2026-08-03|D", "2026-08-06|C", "Portal hipertansiyon ve pankreatit hem dahiliye hem cerrahi tarafından soruluyor; dahiliyeyi önce görmen cerrahiyi ucuzlatıyor", "Dahiliye · Hepatoloji videoları", "Genel Cerrahi · Karaciğer + Portal HT + Pankreas"], ["2026-07-29|C", "2026-07-30|B", "Yara iyileşmesi ve inflamasyon patolojisi, cerrahi komplikasyon sorusunun temeli", "Genel Cerrahi · Temel Cerrahi (şok, travma yanıtı, yara, hemostaz)", "Patoloji · Bakım seansı 1 — hızlı tarama"], ["2026-07-26|C", "2026-08-10|C", "Gebelik komplikasyonu ile yenidoğan sonucu aynı vakanın iki ucu", "Kadın Doğum · Obstetri", "Pediatri · Kardiyoloji bitir + Yenidoğan"], ["2026-07-26|D", "2026-08-09|C", "Endokardit, perikardit ve kapak hastalığı ikisinde de var; farkları öğren, iki soruyu birden al", "Dahiliye · Kardiyoloji videoları", "Pediatri · Kardiyoloji"], ["2026-08-05|B", "2026-08-06|D", "Antidiyabetik ve tiroid ilaçları hem farmakoloji hem dahiliye sorusu", "Farmakoloji · Endokrin + KVS", "Dahiliye · Endokrin videoları"], ["2026-08-14|B", "2026-08-15|B", "Viral hepatit ve HPV, patolojide neoplazi ve kronik inflamasyon bağlantısıyla geri dönüyor", "Patoloji · Bakım seansı 3", "Mikrobiyoloji · Viroloji"], ["2026-07-29|B", "2026-07-31|B", "Aynı 7.4 soruluk havuzun iki yarısı — ardışık olmaları kasıtlı", "Biyokimya · Aminoasitler + Proteinler", "Biyokimya · Aminoasit metabolizması"]], TOHUM=[{"tar": "2026-01-15", "kay": "TUSTIME", "t": 32.75, "k": 47.5, "bn": {"Anatomi": 2.25, "Histo-Embriyoloji": 0, "Fizyoloji": 0.5, "Biyokimya": 8, "Mikrobiyoloji": 10, "Patoloji": 9, "Farmakoloji": 3, "Dahiliye": 17.25, "Pediatri": 14.5, "Genel Cerrahi": 13.5, "Kadın Doğum": 2.25}}, {"tar": "2026-05-02", "kay": "PreTUS cilt 3", "t": 25.5, "k": 27.5, "bn": {"Anatomi": -0.5, "Histo-Embriyoloji": 2.5, "Fizyoloji": 3.75, "Biyokimya": 2.5, "Mikrobiyoloji": 4, "Patoloji": 10.75, "Farmakoloji": 2.5, "Dahiliye": 11.25, "Pediatri": 10.25, "Genel Cerrahi": 5.25, "Kadın Doğum": 0.75}}, {"tar": "2026-06-09", "kay": "PreTUS cilt 3", "t": 16.75, "k": 32.75, "bn": {"Anatomi": 2.75, "Histo-Embriyoloji": 4.75, "Fizyoloji": 1, "Biyokimya": -1, "Mikrobiyoloji": 3.5, "Patoloji": 3, "Farmakoloji": 2.75, "Dahiliye": 11, "Pediatri": 3.25, "Genel Cerrahi": 15.25, "Kadın Doğum": 3.25}}, {"tar": "2026-07-16", "kay": "Perfecttime", "t": 27.25, "k": 33.5, "bn": {"Anatomi": 2.5, "Histo-Embriyoloji": 3.5, "Fizyoloji": 2.25, "Biyokimya": 7.5, "Mikrobiyoloji": 5, "Patoloji": 4.5, "Farmakoloji": 2, "Dahiliye": 10, "Pediatri": 8.5, "Genel Cerrahi": 13.25, "Kadın Doğum": 1.75}}, {"tar": "2026-07-24", "kay": "MediTUS", "t": 32.25, "k": 38.5, "bn": {"Anatomi": 2, "Histo-Embriyoloji": 2, "Fizyoloji": 1.75, "Biyokimya": 6, "Mikrobiyoloji": 5.5, "Patoloji": 11.75, "Farmakoloji": 3.25, "Dahiliye": 15.5, "Pediatri": 7.75, "Genel Cerrahi": 12.75, "Kadın Doğum": 2.5}}], ISARET=[["2026-07-26", "Neden farmakoloji ile başlıyoruz?", "Farmakoloji 18 soruluk bir branş ve sen %18 yapıyorsun — açığın en büyük olduğu yer (15.3 net). Kemoterapötikler tek başına 4.6 soru/sınav ve Fast Track'te 27 sayfa: 5.9 sayfa/soru. Programın ilk günü zihinsel enerjinin en yüksek olduğu gün; onu en yüksek getirili bloğa harcıyoruz."], ["2026-07-27", "Neden kitabı okumadan önce soru çözüyorsun?", "Blok A'da körlemesine soru çözmen kasıtlı. Geri getirme pratiği (soru çözme) pasif okumadan belirgin şekilde üstün — Roediger & Karpicke (Psychological Science, 2006) ve Dunlosky ve ark. (2013) okumayı ve altını çizmeyi 'düşük fayda' sınıfına koyuyor. Ayrıca yanlışların, kitapta neye odaklanacağını söylüyor: 118 sayfayı eşit dikkatle okumak yerine bilmediğin 30 sayfaya yükleniyorsun."], ["2026-07-29", "Neden aminoasitler bu kadar erken?", "31 sayfada 7.4 soru — biyokimyanın %42'si. Son 5 sınavda 7-8-8-8-6, tek fire yok. Programın en yoğun getiri noktası, 4.2 sayfa/soru. Erken öğrenilirse sınava kadar dört kez tekrar edilebiliyor; geç öğrenilirse bir kez. Aynı gün Genel Cerrahi'ye başlamamızın nedeni de bu: Speetus 121 sayfada 20.4 soru veriyor (5.9 sayfa/soru) ve bu yüzden 15.6 saatlik videosunu iptal ettik — kitap videodan ucuz."], ["2026-07-30", "Neden patoloji sadece 'bakım'?", "Patolojide %65.3'tesin — en iyi branşın ve ölçülmüş tavanın. Yeni öğrenmenin marjinal getirisi neredeyse sıfır. Ama bakımsız bırakılırsa %50'ye düşer; 18.2 sorunun %15'i = 2.8 net = 0.58 puan kaybı. Bu yüzden 4 kısa seans, genişleyen aralıkla: 30 Tem · 6 Ağu · 14 Ağu · 21 Ağu. Aralıklar Cepeda ve ark. (2008) çizgisinde: optimal tekrar aralığı, hedef saklama süresinin %10-20'si."], ["2026-08-02", "Neden ilk deneme 7. günde?", "Model kalibrasyonu. Tüm tahsisler bir tahmine dayanıyor: 'yüksek getiri konularında %55-65 başarıya ulaşırsın.' Bu bir varsayım ve test edilmesi gerekiyor. Yedi gün, ölçülebilir bir değişim üretecek kadar uzun; rotayı düzeltebilecek kadar erken. Bu denemenin branş netlerini Ölçüm sekmesine girdiğinde güç matrisi hangi branşta beklentinin altında kaldığını gösterecek."], ["2026-08-05", "Neden kadın doğum videosunu izlemiyorsun?", "Video + kitap 26.1 saat sürüp 0.039 puan/saat getiriyordu — listenin en düşüğü. Sadece Fast Track kitabı 10.8 saatte 0.066 puan/saat veriyor. Video sana 15 fazla saate 0.31 puan kazandırıyordu; o 15 saati pediatriye verince 1.0 puan geliyor. Jinekolojik Onkoloji'yi de attık: 19 sayfada 0.8 soru, 23.8 sayfa/soru."], ["2026-08-08", "Neden dahiliye videosu bugün bitmek zorunda?", "Bu tarihi biz seçmedik. Atilla Uslu videolarına erişimin 9-10 Ağustos'ta kapanıyor. 24 sa 25 dk'lık içerik 1.5x'te 16.3 saate iniyor ve 13 güne yayıldı — akşamları 1.3 saat. Bugün ne kaldıysa bitmek zorunda; yarın bu kaynak yok. Programdaki tek dış kısıt bu."], ["2026-08-09", "Neden pediatri en sona ve en uzuna bırakıldı?", "25 soruyla en büyük branş, ama 22 konuya dağılmış ve en büyük konusu sadece 2.4 soru. Yoğunlaşma olmadığı için kısa yolu yok: 0.034 puan/saat ile listenin en pahalısı. Kıyasla Genel Cerrahi 23.6 soru veriyor ama tek konusu (Temel Cerrahi) 5.8 soru — 27 sayfada branşın dörtte biri. Ucuz branşları önce bitirip kalan bütçeyi pediatriye yığıyoruz."], ["2026-08-10", "Küçük stajlar neden programda?", "Tusanaliz verisi küçük stajların 22 soru getirdiğini gösterdi — Dahiliye (23.2) ile aynı ölçekte. Senin deneme takip Excel'inde bu branşın hiç satırı yok, yani buradaki performansın hiç ölçülmemişti. Üstelik TUSTIME küçük stajlar kitabın zaten dolu ve Acil Tıp bölümü 6 sayfada 1.8 soru veriyor: 3.3 sayfa/soru, tüm programın en ucuz bölümü."], ["2026-08-12", "Neden anatomi ikinci fazda ve neden TTS değil?", "İki karar var. Birincisi kaynak: Nöroanatomi TTS'te 83 sayfa, Fast Track'te 35 sayfa — aynı 4.2 soru, üç kat ucuz. Fast Track ile anatomi 3.3 saat/net ediyor, temel bilimler eşiği olan 5.67'nin çok altında. İkincisi zamanlama: anatomi saf ezber, anlamsal iskeleti zayıf. Erken öğrenilirse unutuluyor. Sınava 11 gün kala yerleştirmek ezberin sınav gününe taze ulaşmasını sağlıyor."], ["2026-08-18", "Neden son 5 gün sıfır yeni konu?", "Sınava 5 gün kala öğrenilen bilgi yeterince tekrar edilemediği için kalıcı olmuyor — öğrenme eğrisi değil, unutma eğrisi çalışıyor. Bu 5 gün, önceki 22 günde öğrendiklerinin sınav sabahına sağlam ulaşması için ayrıldı. Bütçenin 51.5 saati zaten baştan aralıklı tekrara ayrılmıştı; bu fazda oranı %100'e çıkıyor."], ["2026-08-22", "Neden 19:00'da bitiyor?", "Bellek konsolidasyonu uyku bağımlıdır (Rasch & Born, Physiological Reviews, 2013). Sınav gecesi uykudan çalınan saat, o güne kadar öğrendiklerine erişimini zayıflatır — net kazandırmaz, kaybettirir. 19:00'dan sonra yeni bilgi yok; belgeler, kalem, adres hazırlanır ve normal saatinde yatılır."]], SORU={"den": {"Anatomi": 13, "Histo-Embriyoloji": 7, "Fizyoloji": 8, "Biyokimya": 18, "Mikrobiyoloji": 18, "Patoloji": 18, "Farmakoloji": 18, "Dahiliye": 35, "Pediatri": 25, "Genel Cerrahi": 30, "Kadın Doğum": 10}, "radar": {"Anatomi": 11.8, "Fizyoloji": 14.0, "Biyokimya": 17.8, "Mikrobiyoloji": 17.8, "Patoloji": 18.2, "Farmakoloji": 18.0, "Dahiliye": 23.2, "Pediatri": 25.0, "Genel Cerrahi": 23.6, "Kadın Doğum": 10.0, "Küçük Stajlar": 22.0}}, FAZ={"1": ["2026-07-26", "2026-08-08"], "2": ["2026-08-09", "2026-08-17"], "3": ["2026-08-18", "2026-08-22"]};
+const RENK={pembe:'#D98BA0',turuncu:'#D2955F',sari:'#C9B96C',mavi:'#7C9CBE','ölçüm':'#93C47B','bakım':'#77808C'};
+const EYLEM={oku:'Oku',soru:'Soru çöz',video:'Video izle',tekrar:'Tekrar et',deneme:'Deneme çöz',analiz:'Analiz et',dur:'Dur'};
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const RB=Object.keys(SORU.radar), DB=Object.keys(SORU.den);
+const TEMEL=['Anatomi','Histo-Embriyoloji','Fizyoloji','Biyokimya','Mikrobiyoloji','Patoloji','Farmakoloji'];
+const AZ=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const Depo=(()=>{const A='rota-tus-v4';let bel=null,ok=true;
+  try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){ok=false}
+  const bos=()=>({bitti:{},denemeler:JSON.parse(JSON.stringify(TOHUM))});
+  return{ok,oku(){if(!ok)return bel||(bel=bos());
+    try{return JSON.parse(localStorage.getItem(A))||bos()}catch(e){return bos()}},
+  yaz(v){if(!ok){bel=v;return}try{localStorage.setItem(A,JSON.stringify(v))}catch(e){bel=v}}}})();
+let D=Depo.oku(); if(!D.denemeler||!D.denemeler.length)D.denemeler=JSON.parse(JSON.stringify(TOHUM));
+const kay=()=>Depo.yaz(D);
+
+const bgun=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fark=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const trT=i=>{const d=new Date(i+'T00:00');return d.getDate()+' '+AY[d.getMonth()].slice(0,3)};
+const puan=(t,k)=>TABAN+KT*t+KK*k;
+const id=g=>g.d+'|'+g.b, anah=g=>g.br+'|'+g.k;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sirali=()=>[...D.denemeler].sort((a,b)=>a.tar<b.tar?-1:1);
+function son(){const s=sirali().pop();return s?{t:+s.t,k:+s.k,tar:s.tar,kay:s.kay,bn:s.bn||null}:{t:0,k:0,tar:'2000-01-01',bn:null}}
+function para(){const o=son();let dt=0,dk=0;
+  GOREVLER.forEach(g=>{const b=D.bitti[id(g)];if(!b||b<=o.tar)return;g.tur==='T'?dt+=g.kaz:dk+=g.kaz});
+  return{t:o.t+dt,k:o.k+dk,o}}
+function bransDurum(){const o=son(),r={};
+  RB.forEach(b=>{let net=null;
+    if(o.bn)net=b==='Fizyoloji'?(+(o.bn['Fizyoloji']||0))+(+(o.bn['Histo-Embriyoloji']||0)):(o.bn[b]!=null?+o.bn[b]:null);
+    const payda=b==='Fizyoloji'?SORU.den['Fizyoloji']+SORU.den['Histo-Embriyoloji']:SORU.den[b];
+    let olc=(net!=null&&payda)?net/payda:null;
+    if(b==='Küçük Stajlar'&&olc==null&&o.k)olc=o.k/100;
+    let kz=0;GOREVLER.forEach(g=>{const bt=D.bitti[id(g)];if(bt&&bt>o.tar&&g.br===b)kz+=g.kaz});
+    r[b]={olc,bek:olc==null?null:Math.min(olc+kz/SORU.radar[b],1),artis:kz/SORU.radar[b],kz}});
+  return r}
+function ust(){const b=bgun();
+  document.getElementById('kalan').textContent=Math.max(fark(b,SINAV),0);
+  const sd=new Date(SINAV+'T00:00');
+  document.getElementById('star').textContent=sd.getDate()+' '+AY[sd.getMonth()];
+  const o=son(),p=para(),op=puan(o.t,o.k),hp=puan(p.t,p.k);
+  document.getElementById('oP').textContent=op.toFixed(2);
+  document.getElementById('oN').textContent=o.t.toFixed(2)+' T · '+o.k.toFixed(2)+' K';
+  document.getElementById('hP').textContent=hp.toFixed(2);
+  document.getElementById('hN').innerHTML=(hp-op>.004?'<em>+'+(hp-op).toFixed(2)+'</em> · ':'')+p.t.toFixed(1)+' T · '+p.k.toFixed(1)+' K'}
+
+/* ══════════ KÜRESEL GÖKYÜZÜ ══════════ */
+const Gok=(()=>{
+  const cv=document.getElementById('gok'),ctx=cv.getContext('2d');
+  let W=0,H=0,st=[],akan=[],son=0;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function boyut(){W=innerWidth;H=innerHeight;cv.width=W;cv.height=H;
+    const n=Math.round(W*H/3100);st=[];
+    for(let i=0;i<n;i++){const p=Math.random();st.push({x:Math.round(rnd(0,W)),y:Math.round(rnd(0,H)),
+      r:p<.09?rnd(1.5,2.2):p<.34?rnd(1.0,1.5):1,
+      a:p<.09?rnd(.42,.78):p<.34?rnd(.24,.46):rnd(.11,.26),
+      fz:rnd(0,6.28),hz:rnd(.22,.62),pr:Math.random()<.13})}}
+  function akanEkle(){akan.push({x:rnd(W*.1,W*.95),y:rnd(-30,H*.55),
+    vx:-rnd(2.6,4.4),vy:rnd(1.1,2.0),om:0,uz:rnd(46,96)})}
+  function ciz(t){
+    ctx.clearRect(0,0,W,H);
+    for(const s of st){
+      let a=s.a+Math.sin(t*.0009*s.hz+s.fz)*(s.pr?.20:.06);
+      if(s.pr){const p=Math.sin(t*.00042+s.fz);if(p>.986)a+=(p-.986)*13}
+      if(a<=.010)continue;
+      ctx.globalAlpha=Math.min(a,.92);ctx.fillStyle='#E4EBF6';
+      ctx.fillRect(s.x,s.y,s.r,s.r)}
+    if(t-son>rnd(4200,9500)){akanEkle();son=t}
+    for(let i=akan.length-1;i>=0;i--){const k=akan[i];k.om+=.016;
+      k.x+=k.vx;k.y+=k.vy;
+      const a=Math.sin(Math.min(k.om,1)*Math.PI)*.62;
+      if(a>.01){const n=Math.hypot(k.vx,k.vy);
+        const g=ctx.createLinearGradient(k.x,k.y,k.x-k.vx/n*k.uz,k.y-k.vy/n*k.uz);
+        g.addColorStop(0,'rgba(226,234,244,'+a.toFixed(3)+')');g.addColorStop(1,'rgba(226,234,244,0)');
+        ctx.strokeStyle=g;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(k.x,k.y);
+        ctx.lineTo(k.x-k.vx/n*k.uz,k.y-k.vy/n*k.uz);ctx.stroke()}
+      if(k.om>1||k.x<-120||k.y>H+120)akan.splice(i,1)}
+    ctx.globalAlpha=1}
+  return{boyut,ciz}})();
+
+/* ══════════ TOZ: füzyon + dağılma ══════════ */
+const Toz=(()=>{
+  const cv=document.getElementById('toz'),ctx=cv.getContext('2d');
+  let W=0,H=0,P=[],hedefBit=null;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function boyut(){W=innerWidth;H=innerHeight;cv.width=W;cv.height=H}
+  function ornek(bl,adim){
+    const oc=document.createElement('canvas');oc.width=W;oc.height=H;
+    const o=oc.getContext('2d');const pts=[];
+    bl.forEach(b=>{o.clearRect(0,0,W,H);o.font=b.font;o.fillStyle='#fff';o.textBaseline='top';
+      let sat='',yy=b.y;const out=[];
+      b.metin.split(/\s+/).forEach(k=>{const t=sat?sat+' '+k:k;
+        if(o.measureText(t).width>b.maxW&&sat){out.push(sat);sat=k}else sat=t});
+      if(sat)out.push(sat);
+      out.forEach(s=>{if(yy>-20&&yy<H)o.fillText(s,b.x,yy);yy+=b.lh});
+      const d=o.getImageData(0,0,W,H).data;
+      for(let y=1;y<H;y+=adim)for(let x=1;x<W;x+=adim)
+        if(d[(y*W+x)*4+3]>110)pts.push({x,y,c:b.renk,s:b.s})});
+    return pts}
+  function fuzyon(bl,bitti){
+    if(AZ){bitti&&bitti();return}
+    const pts=ornek(bl,3);
+    if(!pts.length){bitti&&bitti();return}
+    const EN=1400;let hd=pts;
+    if(pts.length>EN){hd=[];const a=pts.length/EN;for(let i=0;i<EN;i++)hd.push(pts[Math.floor(i*a)])}
+    hd.sort((a,b)=>a.x-b.x||a.y-b.y);
+    P=hd.map(h=>{const yon=Math.random()*6.28,uz=rnd(60,260);
+      return{x:h.x+Math.cos(yon)*uz,y:h.y+Math.sin(yon)*uz,tx:h.x,ty:h.y,c:h.c,s:h.s,
+             a:0,ha:.95,vx:0,vy:0,gec:Math.random()*70,mod:'top',t0:performance.now()}});
+    hedefBit=bitti;}
+  function dagil(kok){
+    if(AZ)return;
+    const yeni=[];
+    kok.querySelectorAll('.dis').forEach(e=>{
+      const r=e.getBoundingClientRect();
+      if(r.width<3||r.height<3||r.bottom<0||r.top>H)return;
+      const n=Math.min(260,Math.round(r.width*r.height/620));
+      for(let i=0;i<n;i++){const x=rnd(r.left,r.right),y=rnd(Math.max(r.top,0),Math.min(r.bottom,H));
+        yeni.push({x,y,tx:0,ty:0,c:'rgba(226,236,250,1)',s:rnd(1,2.1),a:rnd(.55,.95),ha:0,
+          vx:rnd(1.1,4.2)+(x/W)*2.2, vy:rnd(-2.6,-.4),gec:(1-y/H)*55+Math.random()*70,mod:'dag',t0:performance.now(),sur:0})}});
+    P=yeni;}
+  function kur(kok){
+    if(AZ)return;
+    const yeni=[],now=performance.now();
+    kok.querySelectorAll('.dis').forEach(e=>{
+      const r=e.getBoundingClientRect();
+      if(r.width<3||r.height<3||r.bottom<0||r.top>H)return;
+      const n=Math.min(200,Math.round(r.width*r.height/900));
+      for(let i=0;i<n;i++){const tx=rnd(r.left,r.right),ty=rnd(Math.max(r.top,0),Math.min(r.bottom,H));
+        const yon=Math.random()*6.283,uz=rnd(80,290);
+        yeni.push({x:tx+Math.cos(yon)*uz,y:ty+Math.sin(yon)*uz,tx,ty,c:'rgba(226,236,250,1)',
+          s:rnd(.9,1.8),a:0,ha:.85,gec:Math.random()*150,mod:'top',t0:now,sur:330})}});
+    P=P.concat(yeni);}
+  function dongu(){
+    ctx.clearRect(0,0,W,H);
+    const now=performance.now();let canli=0;
+    for(const p of P){const dt=now-p.t0-p.gec;if(dt<0){continue}
+      if(p.mod==='top'){p.x+=(p.tx-p.x)*.20;p.y+=(p.ty-p.y)*.20;p.a+=(p.ha-p.a)*.22;
+        if(dt>(p.sur||300)){p.ha=0;p.a+=(0-p.a)*.18}}
+      else{p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.vx*=1.006;p.a*=.955}
+      if(p.a>.02){canli++;ctx.globalAlpha=Math.min(p.a,.95);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}}
+    ctx.globalAlpha=1;
+    if(hedefBit&&P.length&&now-P[0].t0>300){hedefBit();hedefBit=null}
+    if(!P.length&&hedefBit){hedefBit();hedefBit=null}
+    if(!canli&&P.length)P=[];}
+  return{boyut,fuzyon,dagil,kur,dongu}})();
+
+let sonKare=0;
+function kare(t){Gok.ciz(t);Toz.dongu();requestAnimationFrame(kare)}
+function boyutla(){Gok.boyut();Toz.boyut()}
+boyutla();requestAnimationFrame(kare);
+
+/* ══════════ ÇARK ══════════ */
+let aktif=0;
+const dk=s=>{const p=String(s).trim().split(':');return +p[0]*60+ +p[1]};
+function bul(){
+  const b=bgun(),n=new Date(),su=n.getHours()*60+n.getMinutes();
+  const bg2=GOREVLER.filter(g=>g.d===b);
+  if(bg2.length){
+    for(const g of bg2){const p=g.t.split('–');
+      if(p.length===2&&su>=dk(p[0])&&su<dk(p[1])&&!D.bitti[id(g)])return GOREVLER.indexOf(g)}
+    const i=GOREVLER.findIndex(g=>g.d===b&&!D.bitti[id(g)]);
+    if(i>=0)return i;
+  }
+  let i=GOREVLER.findIndex(g=>!D.bitti[id(g)]&&g.d>=b);
+  if(i<0)i=GOREVLER.findIndex(g=>!D.bitti[id(g)]);
+  return i<0?GOREVLER.length-1:i;
+}
+function suAnMi(g){const b=bgun();if(g.d!==b)return false;
+  const n=new Date(),su=n.getHours()*60+n.getMinutes(),p=g.t.split('–');
+  return p.length===2&&su>=dk(p[0])&&su<dk(p[1])}
+const kart=(g,i)=>'<div class="kart"><div class="kUst"><div class="kSaat m">'+g.t.replace('–',' – ')+'</div>'+
+  '<div class="kBlok'+(suAnMi(g)?' simdi':'')+'">'+(suAnMi(g)?'ŞU AN':(g.act==='deneme'?'Sınav simülasyonu':'Blok '+g.b))+'</div></div>'+
+  '<div class="kBrans"><span class="pt" style="background:'+RENK[g.tag]+'"></span><span>'+esc(g.br)+'</span></div>'+
+  '<div class="kKonu">'+esc(g.k)+'</div><div class="kKaynak m">'+esc(g.src)+'</div>'+
+  '<div class="kBtn"><button class="bt pri" data-a="b">'+(D.bitti[id(g)]?'Geri al':'Tamamlandı')+'</button>'+
+  '<button class="bt" data-a="s">Sonraki</button>'+(i>0?'<button class="bt gh" data-a="o">Önceki</button>':'')+'</div></div>';
+function carkCiz(){
+  const s=document.getElementById('sahne');
+  const a=Math.max(0,aktif-7),z=Math.min(GOREVLER.length-1,aktif+11);
+  s.innerHTML='';
+  for(let i=a;i<=z;i++){const g=GOREVLER[i],el=document.createElement('div');
+    el.className='sr-item'+(i===aktif?' act':'')+(D.bitti[id(g)]?' done':'');el.dataset.i=i;
+    el.innerHTML=i===aktif?kart(g,i):
+      '<div class="serit"><span class="pt" style="background:'+RENK[g.tag]+'"></span>'+
+      '<span class="sa m">'+g.t.split('–')[0]+'</span><span class="br">'+esc(g.br)+'</span>'+
+      '<span class="ko">'+esc(g.k)+'</span>'+(D.bitti[id(g)]?'<span class="tik">✓</span>':'')+'</div>';
+    if(i!==aktif)el.onclick=()=>gecis(i);
+    s.appendChild(el)}
+  requestAnimationFrame(diz)}
+function diz(){
+  const c=[...document.getElementById('sahne').children];
+  const a=c.findIndex(x=>+x.dataset.i===aktif);if(a<0)return;
+  const kw=document.getElementById('cark').getBoundingClientRect();
+  const R=Math.max(340,Math.min(980,kw.height*1.45)),BO=Math.max(6,Math.min(9,kw.height/70));
+  const h=c.map(x=>{x.style.marginTop='';return x.getBoundingClientRect().height});
+  const th=[];th[a]=0;
+  let arc=h[a]/2;
+  for(let i=a+1;i<c.length;i++){arc+=BO+h[i]/2;th[i]=arc/R;arc+=h[i]/2}
+  arc=-h[a]/2;
+  for(let i=a-1;i>=0;i--){arc-=BO+h[i]/2;th[i]=arc/R;arc-=h[i]/2}
+  c.forEach((x,i)=>{const t=th[i],ab=Math.abs(t);
+    const dx=R*(Math.cos(t)-1),dy=R*Math.sin(t);
+    const sc=Math.max(.74,Math.pow(Math.cos(t),.5));
+    x.style.marginTop=(-h[i]/2)+'px';
+    x.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) rotate('+(t*180/Math.PI).toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+    x.style.opacity=i===a?1:ab>1.10?0:Math.max(0,.97-ab*1.02);
+    x.style.pointerEvents=ab>1.10?'none':'auto';
+    x.style.zIndex=i===a?9:Math.max(1,8-Math.round(ab*5))});
+  rayCiz(R,kw.width,kw.height);
+}
+function rayCiz(R,W,H){
+  const sv=document.getElementById('ray');if(!sv||!W)return;
+  const cy=H/2,bx=14;let d='';
+  for(let t=-1.16;t<=1.16;t+=.035){
+    const x=bx+R*(Math.cos(t)-1),y=cy+R*Math.sin(t);
+    d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '}
+  sv.setAttribute('viewBox','0 0 '+W+' '+H);
+  sv.setAttribute('preserveAspectRatio','none');
+  sv.innerHTML='<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="#000"/><stop offset=".18" stop-color="#555"/>'+
+    '<stop offset=".5" stop-color="#fff"/><stop offset=".82" stop-color="#555"/>'+
+    '<stop offset="1" stop-color="#000"/></linearGradient>'+
+    '<mask id="rm"><rect width="'+W+'" height="'+H+'" fill="url(#rg)"/></mask></defs>'+
+    '<path d="'+d+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.1" stroke-linecap="round" mask="url(#rm)"/>'+
+    '<circle cx="'+bx+'" cy="'+cy.toFixed(1)+'" r="2.7" fill="rgba(255,255,255,.7)"/>';
+}
+function gecis(i){aktif=i;carkCiz();brif(GOREVLER[i])}
+document.getElementById('sahne').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const g=GOREVLER[aktif],a=b.dataset.a;
+  if(a==='b'){if(D.bitti[id(g)])delete D.bitti[id(g)];
+    else{D.bitti[id(g)]=bgun();if(aktif<GOREVLER.length-1){kay();ust();return gecis(aktif+1)}}
+    kay();ust();carkCiz()}
+  if(a==='s'&&aktif<GOREVLER.length-1)gecis(aktif+1);
+  if(a==='o'&&aktif>0)gecis(aktif-1)});
+
+function brif(g){
+  const bf=document.getElementById('brifing');bf.classList.remove('gor');
+  const bagli=BAGLAR.filter(b=>b[0]===id(g)||b[1]===id(g)).map(b=>{
+    const ilk=b[0]===id(g);return{et:ilk?b[4]:b[3],ni:b[2],yon:ilk?'sonra gelecek':'daha önce gördün'}});
+  bf.innerHTML='<div class="bfEtiket"><i style="background:'+RENK[g.tag]+'"></i><span>'+esc(g.tag)+' · '+esc(g.br)+'</span></div>'+
+    '<div id="bfBas">Neden şimdi</div><div id="bfMetin">'+esc(g.why)+'</div>'+
+    '<div class="bfKunye">'+
+      '<div><span class="cap">Ne yapacaksın</span><span class="d">'+(EYLEM[g.act]||g.act)+'</span></div>'+
+      '<div><span class="cap">Süre</span><span class="d m">'+String(g.sure).replace(/\.?0+$/,'')+' sa</span></div>'+
+      '<div><span class="cap">Soru / sınav</span><span class="d m">'+(g.soru?g.soru.toFixed(1):'—')+'</span></div>'+
+      '<div><span class="cap">Beklenen kazanç</span><span class="d m g">'+(g.kaz>0?'+'+g.kaz.toFixed(2)+' '+(g.tur==='T'?'temel':'klinik')+' net':'—')+'</span></div></div>'+
+    (bagli.length?'<div class="bfBag"><div class="h">Bağlandığı konular</div>'+
+      bagli.map(x=>'<p><b>'+esc(x.et)+'</b> <span style="color:var(--ink4)">('+x.yon+')</span> — '+esc(x.ni)+'</p>').join('')+'</div>':'');
+  if(AZ){bf.classList.add('gor');return}
+  requestAnimationFrame(()=>{const bl=[];
+    [['bfBas',1.55],['bfMetin',1.25]].forEach(([t,s])=>{const el=document.getElementById(t);if(!el)return;
+      const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+      bl.push({metin:el.textContent,renk:cs.color,x:r.left,y:r.top,maxW:r.width+2,
+        lh:parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.5,s,
+        font:cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily})});
+    Toz.fuzyon(bl,()=>bf.classList.add('gor'))})}
+
+/* ══════════ SEYİR ══════════ */
+function rotaHarita(){
+  const gn=[...new Set(GOREVLER.map(g=>g.d))].sort(),b=bgun();
+  const W=1440,H=190,PL=54,PR=110,y0=H*.56;
+  const gx=i=>PL+(W-PL-PR)*i/(gn.length-1);
+  const gy=i=>y0+Math.sin(i*.62)*17+Math.sin(i*.21)*11;
+  let yol='';gn.forEach((d,i)=>{const x=gx(i),y=gy(i);
+    if(!i)yol+='M'+x.toFixed(1)+' '+y.toFixed(1);
+    else{const px=gx(i-1),py=gy(i-1),mx=(px+x)/2;
+      yol+=' C'+mx.toFixed(1)+' '+py.toFixed(1)+', '+mx.toFixed(1)+' '+y.toFixed(1)+', '+x.toFixed(1)+' '+y.toFixed(1)}});
+  let sonBit=-1;gn.forEach((d,i)=>{if(GOREVLER.filter(g=>g.d===d).every(g=>D.bitti[id(g)]))sonBit=i});
+  let ele=gn.filter(d=>GOREVLER.filter(g=>g.d===d).every(g=>D.bitti[id(g)])).length;
+  const kesX=sonBit>=0?gx(sonBit):PL-6;
+  let s='<defs><clipPath id="fetihKlip"><rect x="0" y="0" width="'+kesX.toFixed(1)+'" height="'+H+'"/></clipPath>'+
+    '<linearGradient id="toprak" x1="0" y1="0" x2="1" y2="0">'+
+    '<stop offset="0" stop-color="#6FA35A" stop-opacity=".02"/><stop offset="1" stop-color="#6FA35A" stop-opacity=".22"/></linearGradient></defs>';
+  s+='<path d="'+yol+' L'+(W-PR)+' '+H+' L'+PL+' '+H+' Z" fill="url(#toprak)" clip-path="url(#fetihKlip)"/>';
+  s+='<path d="'+yol+'" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.2"/>';
+  s+='<path d="'+yol+'" fill="none" stroke="#6FA35A" stroke-width="1.8" clip-path="url(#fetihKlip)"/>';
+  Object.entries(FAZ).forEach(([f,[a,z]])=>{const i=gn.indexOf(a);if(i<0)return;
+    const x=gx(i)-9;
+    s+='<line x1="'+x.toFixed(1)+'" y1="26" x2="'+x.toFixed(1)+'" y2="'+(H-30)+'" stroke="rgba(255,255,255,.07)" stroke-width="1" stroke-dasharray="2 5"/>'+
+       '<text x="'+(x+7).toFixed(1)+'" y="22" fill="#4A515D" font-size="9" letter-spacing="2" font-family="ui-sans-serif,sans-serif">FAZ '+f+'</text>'});
+  gn.forEach((d,i)=>{const x=gx(i),y=gy(i),g=GOREVLER.filter(t=>t.d===d);
+    const bt=g.filter(t=>D.bitti[id(t)]).length,or=g.length?bt/g.length:0,bug=d===b;
+    const dn=g.some(t=>t.act==='deneme');
+    if(dn)s+='<path d="M'+x.toFixed(1)+' '+(y-8.4).toFixed(1)+' l6 6 -6 6 -6 -6z" fill="'+(or>=1?'#93C47B':'rgba(255,255,255,.10)')+'" stroke="'+(or>=1?'#93C47B':'rgba(255,255,255,.30)')+'" stroke-width="1.1"/>';
+    else s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(or>=1?4.6:3.2)+'" fill="'+(or>=1?'#6FA35A':or>0?'rgba(111,163,90,.35)':'rgba(255,255,255,.07)')+'" stroke="'+(or>=1?'#93C47B':'rgba(255,255,255,.24)')+'" stroke-width="1.1"/>';
+    if(bug)s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="10" fill="none" stroke="#93C47B" stroke-width="1.2" opacity=".65"/>';
+    if(i%3===0||bug)s+='<text x="'+x.toFixed(1)+'" y="'+(y+21).toFixed(1)+'" fill="'+(bug?'#93C47B':'#3E4550')+'" font-size="8.5" text-anchor="middle" font-family="ui-monospace,monospace">'+new Date(d+'T00:00').getDate()+'</text>'});
+  const kx=W-PR+34,ky=y0-4;
+  s+='<g transform="translate('+kx+','+ky+')">'+
+     '<path d="M-26 16 L-26 -6 L-19 -13 L-12 -6 L-12 -16 L-4 -22 L4 -16 L4 -6 L11 -13 L18 -6 L18 16 Z" fill="rgba(111,163,90,.13)" stroke="#6FA35A" stroke-width="1.3"/>'+
+     '<rect x="-8" y="2" width="8" height="14" fill="rgba(147,196,123,.30)"/>'+
+     '<text x="-4" y="34" fill="#93C47B" font-size="9.5" text-anchor="middle" font-family="ui-monospace,monospace" letter-spacing="1.4">23 AĞU</text></g>';
+  s+='<text x="'+PL+'" y="22" fill="#4A515D" font-size="9" letter-spacing="2.4" font-family="ui-sans-serif,sans-serif">ELE GEÇİRİLEN TOPRAKLAR &#160;·&#160; '+ele+' / '+gn.length+'</text>';
+  return '<svg id="rotaHarita" viewBox="0 0 '+W+' '+H+'">'+s+'</svg>'}
+function seyirCiz(){
+  const b=bgun(),gn=[...new Set(GOREVLER.map(g=>g.d))].sort();
+  const gBit=gn.filter(d=>GOREVLER.filter(g=>g.d===d).every(g=>D.bitti[id(g)])).length;
+  const tS=GOREVLER.reduce((a,g)=>a+g.sure,0),bS=GOREVLER.filter(g=>D.bitti[id(g)]).reduce((a,g)=>a+g.sure,0);
+  let h='<div class="dis"><h2 class="bb">Sefer</h2><p class="alt">Soldan sağa 27 gün. Tamamladığın gün rotayı yeşile çeviriyor ve arkasındaki toprak seninle geliyor. Baklava biçimli düğümler deneme günleri; sağdaki kale 23 Ağustos.</p>'+'<div class="kdKaydir">'+rotaHarita()+'</div>'+
+    '<div class="ist">'+
+    '<div><span class="cap">Gün</span><span class="d m">'+gBit+' <small>/ '+gn.length+'</small></span></div>'+
+    '<div><span class="cap">Görev</span><span class="d m">'+Object.keys(D.bitti).length+' <small>/ '+GOREVLER.length+'</small></span></div>'+
+    '<div><span class="cap">Harcanan</span><span class="d m">'+bS.toFixed(1)+' <small>/ '+tS.toFixed(0)+' sa</small></span></div>'+
+    '<div><span class="cap">Kalan bütçe</span><span class="d m">'+(tS-bS).toFixed(1)+' <small>saat</small></span></div></div></div>'+
+    '<div class="dis"><h2 class="bb">Sınava kadar</h2><p class="alt">Yeşil halatlar bilinçli kombolar — bir konuyu öğrenince bağlı olduğunun maliyeti düşüyor; halata dokun, nedenini söyler. Mavi <b style="color:var(--bilgi)">ⓘ</b> işaretleri o günün neden orada olduğunu anlatır.</p>'+
+    '<div id="takvimSar"><div class="ay">';
+  ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(x=>h+='<div class="ayb">'+x+'</div>');
+  const ilk=new Date(gn[0]+'T00:00');for(let i=0;i<(ilk.getDay()+6)%7;i++)h+='<div class="gn bos"></div>';
+  const bagliA=new Set(BAGLAR.flatMap(x=>[x[0],x[1]]));
+  for(let d=new Date(ilk);d<=new Date(SINAV+'T00:00');d.setDate(d.getDate()+1)){
+    const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const gd=GOREVLER.filter(g=>g.d===iso),snv=iso===SINAV,tat=!gd.length&&!snv;
+    h+='<div class="gn'+(iso===b?' now':'')+(iso<b?' past':'')+(tat?' tat':'')+(snv?' snv':'')+'" data-gun="'+iso+'">'+
+       '<div class="n">'+d.getDate()+(gd.some(g=>g.act==='deneme')?'<em>DENEME</em>':'')+'</div>';
+    if(snv)h+='<div class="iw"><i style="background:#93C47B"></i><span><u style="color:#93C47B">Tıpta Uzmanlık Sınavı</u></span></div>';
+    else if(tat)h+='<div class="iw"><i style="background:#8B7BB5"></i><span><u style="color:#A796CC">Tatil</u><s>sıfır çalışma</s></span></div>';
+    else gd.forEach(g=>{
+      h+='<div class="iw'+(bagliA.has(id(g))?' bagli':'')+(D.bitti[id(g)]?' done':'')+'" data-id="'+esc(id(g))+'">'+
+         '<i style="background:'+RENK[g.tag]+'"></i><span><u>'+esc(g.br)+'</u><s>'+esc(g.k)+'</s></span></div>'});
+    h+='</div>'}
+  h+='</div><svg id="kordon"></svg></div></div>';
+  document.getElementById('seyirIc').innerHTML=h;
+  requestAnimationFrame(kordonCiz)}
+function kordonCiz(){
+  const sar=document.getElementById('takvimSar');if(!sar)return;
+  const sv=document.getElementById('kordon'),r=sar.getBoundingClientRect();
+  sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+  sv.setAttribute('width',r.width);sv.setAttribute('height',r.height);
+  let s='';
+  BAGLAR.forEach(bb=>{
+    const a=sar.querySelector('[data-id="'+CSS.escape(bb[0])+'"]'),c=sar.querySelector('[data-id="'+CSS.escape(bb[1])+'"]');
+    if(!a||!c)return;
+    const ra=a.getBoundingClientRect(),rc=c.getBoundingClientRect();
+    const x1=ra.left-r.left+3,y1=ra.top-r.top+7,x2=rc.left-r.left+3,y2=rc.top-r.top+7;
+    const q=Math.min(78,Math.hypot(x2-x1,y2-y1)*.32+16);
+    s+='<path class="hal" d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' C'+(x1-q).toFixed(1)+' '+(y1+q*.5).toFixed(1)+', '+
+       (x2-q).toFixed(1)+' '+(y2-q*.5).toFixed(1)+', '+x2.toFixed(1)+' '+y2.toFixed(1)+
+       '" fill="none" stroke="#6FA35A" stroke-opacity=".24" stroke-width="1.3" data-ni="'+esc(bb[2])+'" data-par="'+esc(bb[3]+'  →  '+bb[4])+'" data-a="'+esc(bb[0])+'" data-b="'+esc(bb[1])+'"/>'+
+       '<circle cx="'+x1.toFixed(1)+'" cy="'+y1.toFixed(1)+'" r="2.3" fill="#6FA35A" fill-opacity=".5"/>'+
+       '<circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="2.3" fill="#6FA35A" fill-opacity=".5"/>'});
+  ISARET.forEach(([tar])=>{const g=sar.querySelector('[data-gun="'+tar+'"]');if(!g)return;
+    const rg=g.getBoundingClientRect();
+    const mx=rg.left-r.left-5.5,my=rg.top-r.top-5.5;
+    s+='<path d="M'+(mx+4).toFixed(1)+' '+(my+4).toFixed(1)+' L'+(rg.left-r.left+16).toFixed(1)+' '+(rg.top-r.top+13).toFixed(1)+
+       '" stroke="'+'#7BA7D9'+'" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 3" fill="none"/>'});
+  sv.innerHTML=s;
+  sv.querySelectorAll('path.hal').forEach(p=>{
+    const gir=()=>{p.setAttribute('stroke-opacity','.95');p.setAttribute('stroke-width','2.2')};
+    const cik=()=>{p.setAttribute('stroke-opacity','.24');p.setAttribute('stroke-width','1.3')};
+    p.addEventListener('mouseenter',gir);p.addEventListener('mouseleave',cik);
+    p.addEventListener('click',()=>modal('Bilinçli kombo',p.dataset.par,p.dataset.ni))});
+  sar.querySelectorAll('.iw[data-id]').forEach(w=>w.addEventListener('click',()=>{
+    const kim=w.dataset.id,ilg=[...sv.querySelectorAll('path.hal')].filter(p=>p.dataset.a===kim||p.dataset.b===kim);
+    sv.querySelectorAll('path.hal').forEach(p=>{const v=ilg.includes(p);
+      p.setAttribute('stroke-opacity',ilg.length?(v?'.95':'.06'):'.24');
+      p.setAttribute('stroke-width',v?'2.4':'1.3')});
+    if(ilg.length===1)modal('Bilinçli kombo',ilg[0].dataset.par,ilg[0].dataset.ni)}));
+  sar.querySelectorAll('.nfo').forEach(x=>x.remove());
+  ISARET.forEach(([tar,bas,met])=>{const g=sar.querySelector('[data-gun="'+tar+'"]');if(!g)return;
+    const rg=g.getBoundingClientRect();
+    const el=document.createElement('button');el.className='nfo';el.textContent='i';
+    el.style.left=(rg.left-r.left-15)+'px';el.style.top=(rg.top-r.top-15)+'px';
+    el.onclick=()=>modal(trT(tar),bas,met);sar.appendChild(el)})}
+function modal(tr,bas,met){document.getElementById('mTr').textContent=tr;
+  document.getElementById('mBas').textContent=bas;document.getElementById('mMet').textContent=met;
+  document.getElementById('perde').classList.add('ac')}
+document.getElementById('perde').onclick=e=>{if(e.target.id==='perde')e.target.classList.remove('ac')};
+
+/* ══════════ ÖLÇÜM ══════════ */
+function radarCiz(){
+  const st=bransDurum(),N=RB.length,R=104,CX=250,CY=166,VW=500,VH=330;
+  const ac=i=>-Math.PI/2+i*2*Math.PI/N,pt=(i,r)=>[CX+Math.cos(ac(i))*R*r,CY+Math.sin(ac(i))*R*r];
+  let s='';
+  [.2,.4,.6,.8,1].forEach(r=>{let d='';for(let i=0;i<N;i++){const q=pt(i,r);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)+' '}
+    s+='<path d="'+d+'Z" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="'+(r===1?1:.6)+'"/>'});
+  for(let i=0;i<N;i++){const q=pt(i,1);s+='<line x1="'+CX+'" y1="'+CY+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="rgba(255,255,255,.04)" stroke-width=".6"/>'}
+  let po='',pb='';
+  RB.forEach((b,i)=>{const d=st[b],qo=pt(i,Math.max(.02,d.olc||0)),qb=pt(i,Math.max(.02,d.bek||0));
+    po+=(i?'L':'M')+qo[0].toFixed(1)+' '+qo[1].toFixed(1)+' ';pb+=(i?'L':'M')+qb[0].toFixed(1)+' '+qb[1].toFixed(1)+' '});
+  s+='<path d="'+pb+'Z" fill="rgba(111,163,90,.09)" stroke="#6FA35A" stroke-width="1.3" stroke-dasharray="4 3"/>'+
+     '<path d="'+po+'Z" fill="rgba(203,210,217,.10)" stroke="#CBD2D9" stroke-width="1.7"/>';
+  RB.forEach((b,i)=>{const d=st[b],q=pt(i,1.17),qo=pt(i,Math.max(.02,d.olc||0)),cx=Math.cos(ac(i));
+    const an=cx>.3?'start':cx<-.3?'end':'middle';
+    s+='<circle cx="'+qo[0].toFixed(1)+'" cy="'+qo[1].toFixed(1)+'" r="2.5" fill="#CBD2D9"/>'+
+       '<text x="'+q[0].toFixed(1)+'" y="'+q[1].toFixed(1)+'" fill="#98A0AC" font-size="9.5" text-anchor="'+an+'" font-family="ui-sans-serif,sans-serif">'+esc(b)+'</text>'+
+       '<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+10.5).toFixed(1)+'" fill="#5F6773" font-size="8.5" text-anchor="'+an+'" font-family="ui-monospace,monospace">'+
+       (d.olc==null?'—':Math.round(d.olc*100)+'%')+(d.artis>.004?' → '+Math.round(d.bek*100)+'%':'')+'</text>'});
+  return '<svg id="radar" viewBox="0 0 '+VW+' '+VH+'" preserveAspectRatio="xMidYMid meet">'+s+'</svg>'}
+function miniCiz(b){
+  const v=sirali(),st=bransDurum()[b];
+  const payda=b==='Fizyoloji'?SORU.den['Fizyoloji']+SORU.den['Histo-Embriyoloji']:SORU.den[b];
+  const seri=v.map(d=>{if(!d.bn)return null;
+    const n=b==='Fizyoloji'?(+(d.bn['Fizyoloji']||0))+(+(d.bn['Histo-Embriyoloji']||0)):(d.bn[b]!=null?+d.bn[b]:null);
+    return(n==null||!payda)?null:Math.max(0,n/payda)}).filter(x=>x!=null);
+  const W=240,H=74,PL=6,PR=36,PT=9,PB=9;let s='',rk='#8A9099',dg='—',alt='';
+  [0,.5,1].forEach(r=>{const y=PT+(H-PT-PB)*(1-r);
+    s+='<line x1="'+PL+'" y1="'+y.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.05)" stroke-width=".6"/>'});
+  if(seri.length){const x=i=>PL+(W-PR-PL)*(seri.length>1?i/(seri.length-1):.5),y=n=>PT+(H-PT-PB)*(1-n);
+    let p='',n='';seri.forEach((q,i)=>{p+=(i?'L':'M')+x(i).toFixed(1)+' '+y(q).toFixed(1)+' ';
+      n+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(q).toFixed(1)+'" r="2.1" fill="#CBD2D9"/>'});
+    s+='<path d="'+p+'" fill="none" stroke="#CBD2D9" stroke-width="1.5"/>'+n;
+    if(st.bek!=null&&st.artis>.004){const yb=y(st.bek);
+      s+='<line x1="'+x(seri.length-1).toFixed(1)+'" y1="'+y(seri[seri.length-1]).toFixed(1)+'" x2="'+(W-PR).toFixed(1)+'" y2="'+yb.toFixed(1)+
+         '" stroke="#6FA35A" stroke-width="1.4" stroke-dasharray="4 3"/>'+
+         '<circle cx="'+(W-PR).toFixed(1)+'" cy="'+yb.toFixed(1)+'" r="2.5" fill="#6FA35A"/>'+
+         '<text x="'+(W-PR+6)+'" y="'+(yb+3.4).toFixed(1)+'" fill="#93C47B" font-size="9" font-family="ui-monospace,monospace">'+Math.round(st.bek*100)+'%</text>';
+      alt='hedef %'+Math.round(st.bek*100)+' · +'+st.kz.toFixed(1)+' net'}
+    else alt='henüz görev tamamlanmadı';
+    const s1=seri[seri.length-1],s0=seri.length>1?seri[seri.length-2]:null;
+    dg='%'+Math.round(s1*100);
+    if(s0!=null){const f=s1-s0;rk=f>.02?'#6FA35A':f<-.02?'#B5544C':'#8A9099';
+      dg='%'+Math.round(s1*100)+'  '+(f>.02?'▲':f<-.02?'▼':'■')}
+  }else alt=b==='Küçük Stajlar'?'denemede ölçülmüyor — klinik oranı vekil':'veri yok';
+  return '<div class="mini"><div class="miniB"><span class="a">'+esc(b)+'</span><span class="g m" style="color:'+rk+'">'+dg+'</span></div>'+
+    '<div class="sub">'+alt+'</div><svg viewBox="0 0 '+W+' '+H+'">'+s+'</svg></div>'}
+function olcumCiz(){
+  const o=son();
+  let h='<div class="dis"><h2 class="bb">Güç matrisi</h2><p class="alt">Gümüş çizgi son denemede ölçülen branş başarın. Kesikli yeşil, tamamladığın görevlerin bir sonraki denemede getirmesini beklediğimiz seviye.</p>'+
+    '<div class="rdSar">'+radarCiz()+'<div class="lgn">'+
+    '<div><span class="sw" style="border-top:2px solid #CBD2D9"></span><span class="tx"><b>Ölçülen</b>'+trT(o.tar)+' · '+esc(o.kay||'')+'</span></div>'+
+    '<div><span class="sw" style="border-top:2px dashed #6FA35A"></span><span class="tx"><b>Beklenen</b>Tamamladığın görevlerin branş bazında getirdiği artış</span></div>'+
+    '<div><span class="sw" style="border-top:2px solid #B5544C"></span><span class="tx"><b>Sapma</b>▲ beklentiyi aştın · ▼ altında kaldın · ■ beklendiği gibi</span></div></div></div></div>'+
+    '<div class="dis"><h2 class="bb">Branş trendleri</h2><div class="grid3">';
+  RB.forEach(b=>h+=miniCiz(b));
+  h+='</div></div><div class="dis"><h2 class="bb">Deneme gir</h2><div class="frm">'+
+    '<div class="al"><span class="cap">Tarih</span><input type="date" id="dT" value="'+bgun()+'"></div>'+
+    '<div class="al"><span class="cap">Kaynak</span><input class="w" id="dK" placeholder="PreTUS cilt 8"></div>'+
+    '<button class="bt pri" id="ek">Kaydet</button></div><div class="bnGrid">'+
+    '<div class="bnTop"><span class="cap">Branş netleri</span><span class="hesap m" id="hs">temel – · klinik –</span></div>';
+  DB.forEach(b=>h+='<div class="al"><span class="cap">'+esc(b)+' <span style="color:#39404A">/'+SORU.den[b]+'</span></span><input class="bn" data-b="'+esc(b)+'" inputmode="decimal"></div>');
+  h+='</div><h2 class="bb">Çetele</h2><table class="ct"><tr><th>Tarih</th><th>Kaynak</th><th>Temel</th><th>Klinik</th><th>K puanı</th><th></th></tr>';
+  sirali().forEach(d=>h+='<tr><td>'+trT(d.tar)+'</td><td style="color:var(--ink3)">'+esc(d.kay||'—')+'</td><td>'+(+d.t).toFixed(2)+'</td>'+
+    '<td>'+(+d.k).toFixed(2)+'</td><td class="g">'+puan(+d.t,+d.k).toFixed(2)+'</td>'+
+    '<td><button class="bt" data-s="'+d.tar+'|'+d.t+'" style="padding:3px 9px;font-size:11px">sil</button></td></tr>');
+  h+='</table><h2 class="bb">Veri</h2><div class="vk"><p>'+
+    (Depo.ok?'İlerleme bu cihazda saklanıyor. Diğer cihaza taşımak için kodu üret ve oraya yapıştır.'
+            :'Bu ortamda kalıcı saklama kapalı; ilerleme sayfa kapanınca silinir. GitHub Pages üzerinde sorunsuz çalışır.')+'</p>'+
+    '<button class="bt" id="da">Kodu üret</button><button class="bt" id="ia">Kodu yükle</button>'+
+    '<button class="bt" id="sf" style="color:#B5544C">Sıfırla</button>'+
+    '<button class="bt" id="yn">Sürümü yenile</button>'+
+    '<span class="m" style="font-size:10.5px;color:var(--ink4);margin-left:auto">sürüm '+SURUM+'</span>'+
+    '<textarea class="ak" id="ak"></textarea></div></div>';
+  const e=document.getElementById('olcumIc');e.innerHTML=h;
+  const oku=()=>{const bn={};let t=0,k=0;
+    e.querySelectorAll('input.bn').forEach(x=>{const v=parseFloat(x.value);
+      if(!isNaN(v)){bn[x.dataset.b]=v;TEMEL.includes(x.dataset.b)?t+=v:k+=v}});return{bn,t,k}};
+  const gun=()=>{const{bn,t,k}=oku();e.querySelector('#hs').textContent=Object.keys(bn).length?
+    'temel '+t.toFixed(2)+' · klinik '+k.toFixed(2)+' → K '+puan(t,k).toFixed(2):'temel – · klinik –'};
+  e.querySelectorAll('input.bn').forEach(x=>x.oninput=gun);
+  e.querySelector('#ek').onclick=()=>{const{bn,t,k}=oku();
+    if(Object.keys(bn).length<DB.length)return alert('11 branşın da netini gir — güç matrisi bunlarla çalışıyor.');
+    D.denemeler.push({tar:e.querySelector('#dT').value,kay:e.querySelector('#dK').value.trim(),t:+t.toFixed(2),k:+k.toFixed(2),bn});
+    kay();ust();olcumCiz()};
+  e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const[t,n]=b.dataset.s.split('|');
+    D.denemeler=D.denemeler.filter(d=>!(d.tar===t&&String(d.t)===n));kay();ust();olcumCiz()});
+  e.querySelector('#da').onclick=()=>e.querySelector('#ak').value=btoa(unescape(encodeURIComponent(JSON.stringify(D))));
+  e.querySelector('#ia').onclick=()=>{try{D=JSON.parse(decodeURIComponent(escape(atob(e.querySelector('#ak').value.trim()))));
+    kay();aktif=bul();ust();carkCiz();brif(GOREVLER[aktif]);olcumCiz()}catch(x){alert('Kod okunamadı.')}};
+  e.querySelector('#yn').onclick=async()=>{
+    try{ if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+      if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();
+        await Promise.all(rs.map(r=>r.unregister()))} }catch(x){}
+    location.reload(true)};
+  e.querySelector('#sf').onclick=()=>{if(confirm('Tüm ilerleme silinecek. Denemeler Excel\'deki 5 kayda dönecek.')){
+    D={bitti:{},denemeler:JSON.parse(JSON.stringify(TOHUM))};kay();aktif=bul();carkCiz();brif(GOREVLER[aktif]);ust();olcumCiz()}}}
+
+/* ══════════ GEÇİŞ: dağıl → kur ══════════ */
+let gecisMesgul=false;
+function sayfaGec(hedef){
+  if(gecisMesgul)return;const su=document.querySelector('.vw.on');
+  if(su&&su.id===hedef)return;
+  gecisMesgul=true;
+  if(!AZ&&su){Toz.dagil(su);
+    su.querySelectorAll('.dis').forEach(el=>{const r=el.getBoundingClientRect();
+      const g=Math.max(0,(1-r.top/innerHeight)*45+Math.random()*45);
+      el.style.transition='opacity .30s ease '+g+'ms, transform .38s cubic-bezier(.4,0,.75,1) '+g+'ms, filter .30s ease '+g+'ms';
+      el.style.opacity='0';el.style.filter='blur(7px)';el.style.transform='translate(16px,-16px) scale(.975)'})}
+  const bekle=AZ?0:230;
+  setTimeout(()=>{
+    document.querySelectorAll('.vw').forEach(s=>{s.classList.toggle('on',s.id===hedef);
+      s.querySelectorAll('.dis').forEach(el=>{el.style.transition='';el.style.opacity='';el.style.filter='';el.style.transform=''})});
+    if(hedef==='seyir')seyirCiz();
+    if(hedef==='olcum')olcumCiz();
+    if(hedef==='rota'){carkCiz();brif(GOREVLER[aktif])}
+    const yeni=document.getElementById(hedef);
+    yeni.querySelectorAll('.dis').forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(9px) scale(.994)'});
+    requestAnimationFrame(()=>{Toz.kur(yeni);
+      yeni.querySelectorAll('.dis').forEach((el,i)=>{
+        el.style.transition='opacity .30s ease '+(120+i*40)+'ms, transform .36s cubic-bezier(.25,.8,.3,1) '+(120+i*40)+'ms';
+        el.style.opacity='';el.style.transform=''})});
+    gecisMesgul=false},bekle)}
+document.querySelectorAll('.orb').forEach(o=>o.onclick=()=>{
+  document.querySelectorAll('.orb').forEach(x=>x.classList.toggle('on',x===o));
+  sayfaGec(o.dataset.v)});
+
+aktif=bul();ust();carkCiz();brif(GOREVLER[aktif]);
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{boyutla();
+  if(document.getElementById('rota').classList.contains('on')){carkCiz();brif(GOREVLER[aktif])}
+  if(document.getElementById('seyir').classList.contains('on'))kordonCiz()},180)});
+let sonGun=bgun();
+setInterval(()=>{
+  if(!document.getElementById('rota').classList.contains('on'))return;
+  const y=bul();
+  if(y!==aktif&&!D.bitti[id(GOREVLER[aktif])]&&bgun()!==sonGun){sonGun=bgun();gecis(y)}
+  else if(document.querySelector('.kBlok')){const g=GOREVLER[aktif],e=document.querySelector('.kBlok');
+    const s=suAnMi(g);e.classList.toggle('simdi',s);
+    e.textContent=s?'ŞU AN':(g.act==='deneme'?'Sınav simülasyonu':'Blok '+g.b)}
+},60000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
+  if(bgun()!==sonGun){sonGun=bgun();aktif=bul();ust();carkCiz();brif(GOREVLER[aktif])}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
